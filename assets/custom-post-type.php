@@ -1,0 +1,305 @@
+<?php
+
+//////////////////////
+// カスタム投稿タイプ追加
+//////////////////////
+
+function my_custom_init() {
+
+    //------------------------------------------------
+    // ニュース (News)
+    //------------------------------------------------
+    register_post_type(
+        'news',
+        array(
+            'labels' => array(
+                'name' => 'ニュース',
+                'singular_name' => 'ニュース',
+                'all_items' => 'ニュース一覧',
+                'add_new' => '新規追加',
+                'add_new_item' => '新規追加',
+                'edit' => '編集',
+                'edit_item' => '編集',
+                'new_item' => '新規追加',
+                'view_item' => '表示',
+                'search_items' => '検索',
+                'not_found' => '投稿が見つかりませんでした',
+                'not_found_in_trash' => '投稿が見つかりませんでした',
+                'parent_item_colon' => ''
+            ),
+
+            'description' => 'ニュース',
+            'en_title' => 'News',
+            'public' => true,
+            'publicly_queryable' => true,
+            'exclude_from_search' => false,
+            'show_ui' => true,
+            'query_var' => true,
+            'menu_position' => 3,
+            'menu_icon' => 'dashicons-media-document',
+
+            'rewrite' => array(
+                'slug' => 'news',
+                'with_front' => false
+            ),
+
+            'has_archive' => true,
+            'capability_type' => 'post',
+            'hierarchical' => false,
+            'show_in_rest' => true,
+
+            'supports' => array(
+                'title',
+                'editor',
+                'thumbnail'
+            )
+        )
+    );
+
+
+    //------------------------------------------------
+    // 施工実績 (WORKS)
+    //------------------------------------------------
+    register_post_type(
+        'works',
+        array(
+            'labels' => array(
+                'name' => '施工実績',
+                'singular_name' => '施工実績',
+                'all_items' => '施工実績一覧',
+                'add_new' => '新規追加',
+                'add_new_item' => '新規追加',
+                'edit' => '編集',
+                'edit_item' => '編集',
+                'new_item' => '新規追加',
+                'view_item' => '表示',
+                'search_items' => '検索',
+                'not_found' => '投稿が見つかりませんでした',
+                'not_found_in_trash' => '投稿が見つかりませんでした',
+                'parent_item_colon' => ''
+            ),
+
+            'description' => '施工実績',
+            'en_title' => 'WORKS',
+            'public' => true,
+            'publicly_queryable' => true,
+            'exclude_from_search' => false,
+            'show_ui' => true,
+            'query_var' => true,
+            'menu_position' => 4,
+            'menu_icon' => 'dashicons-building',
+
+            'rewrite' => array(
+                'slug' => 'works',
+                'with_front' => false
+            ),
+
+            'has_archive' => true,
+            'capability_type' => 'post',
+            'hierarchical' => false,
+            'show_in_rest' => true,
+
+            'supports' => array(
+                'title',
+                'editor',
+                'thumbnail'
+            )
+        )
+    );
+
+
+    //------------------------------------------------
+    // ブログ (Blog)
+    //------------------------------------------------
+    register_post_type(
+        'blog',
+        array(
+            'labels' => array(
+                'name' => 'ブログ',
+                'singular_name' => 'ブログ',
+                'all_items' => 'ブログ一覧',
+                'add_new' => '新規追加',
+                'add_new_item' => '新規追加',
+                'edit' => '編集',
+                'edit_item' => '編集',
+                'new_item' => '新規追加',
+                'view_item' => '表示',
+                'search_items' => '検索',
+                'not_found' => '投稿が見つかりませんでした',
+                'not_found_in_trash' => '投稿が見つかりませんでした',
+                'parent_item_colon' => ''
+            ),
+
+            'description' => 'ブログ',
+            'en_title' => 'Blog',
+            'public' => true,
+            'publicly_queryable' => true,
+            'exclude_from_search' => false,
+            'show_ui' => true,
+            'query_var' => true,
+            'menu_position' => 5,
+            'menu_icon' => 'dashicons-edit',
+
+            'rewrite' => array(
+                'slug' => 'blog',
+                'with_front' => false
+            ),
+
+            'has_archive' => true,
+            'capability_type' => 'post',
+            'hierarchical' => false,
+            'show_in_rest' => true,
+
+            'supports' => array(
+                'title',
+                'editor',
+                'thumbnail'
+            )
+        )
+    );
+
+}
+
+add_action( 'init', 'my_custom_init' );
+
+
+//------------------------------------------------
+// ニュースカテゴリ
+//------------------------------------------------
+
+register_taxonomy(
+    'news_cat',
+    array('news'),
+    array(
+        'hierarchical' => true,
+
+        'labels' => array(
+            'name' => 'カテゴリ',
+            'singular_name' => 'カテゴリ',
+            'search_items' => '検索',
+            'all_items' => 'カテゴリ一覧',
+            'parent_item' => '',
+            'parent_item_colon' => '',
+            'edit_item' => '編集',
+            'update_item' => '保存',
+            'add_new_item' => '新規追加',
+            'new_item_name' => '新規カテゴリ'
+        ),
+
+        'show_admin_column' => true,
+        'show_ui' => true,
+        'query_var' => true,
+        'show_in_rest' => true,
+
+        'rewrite' => array(
+            'slug' => 'category'
+        )
+    )
+);
+
+
+//------------------------------------------------
+// 施工実績カテゴリ
+//------------------------------------------------
+
+register_taxonomy(
+    'works_cat',
+    array('works'),
+    array(
+        'hierarchical' => true,
+
+        'labels' => array(
+            'name' => 'カテゴリ',
+            'singular_name' => 'カテゴリ',
+            'search_items' => '検索',
+            'all_items' => 'カテゴリ一覧',
+            'parent_item' => '',
+            'parent_item_colon' => '',
+            'edit_item' => '編集',
+            'update_item' => '保存',
+            'add_new_item' => '新規追加',
+            'new_item_name' => '新規カテゴリ'
+        ),
+
+        'show_admin_column' => true,
+        'show_ui' => true,
+        'query_var' => true,
+        'show_in_rest' => true,
+
+        'rewrite' => array(
+            'slug' => 'category'
+        )
+    )
+);
+
+
+//------------------------------------------------
+// ブログカテゴリ
+//------------------------------------------------
+
+register_taxonomy(
+    'blog_cat',
+    array('blog'),
+    array(
+        'hierarchical' => true,
+
+        'labels' => array(
+            'name' => 'カテゴリ',
+            'singular_name' => 'カテゴリ',
+            'search_items' => '検索',
+            'all_items' => 'カテゴリ一覧',
+            'parent_item' => '',
+            'parent_item_colon' => '',
+            'edit_item' => '編集',
+            'update_item' => '保存',
+            'add_new_item' => '新規追加',
+            'new_item_name' => '新規カテゴリ'
+        ),
+
+        'show_admin_column' => true,
+        'show_ui' => true,
+        'query_var' => true,
+        'show_in_rest' => true,
+
+        'rewrite' => array(
+            'slug' => 'blog-category'
+        )
+    )
+);
+
+
+//------------------------------------------------
+// ステータス
+//------------------------------------------------
+
+register_taxonomy(
+    'postStatus',
+    array('news'),
+    array(
+        'hierarchical' => true,
+
+        'labels' => array(
+            'name' => 'ステータス',
+            'singular_name' => 'ステータス',
+            'search_items' => '検索',
+            'all_items' => 'ステータス一覧',
+            'parent_item' => '',
+            'parent_item_colon' => '',
+            'edit_item' => '編集',
+            'update_item' => '保存',
+            'add_new_item' => '新規追加',
+            'new_item_name' => '新規ステータス'
+        ),
+
+        'show_admin_column' => true,
+        'show_ui' => true,
+        'query_var' => true,
+        'show_in_rest' => true,
+
+        'rewrite' => array(
+            'slug' => 'postStatus'
+        )
+    )
+);
+
+?>

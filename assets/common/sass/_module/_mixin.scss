@@ -1,0 +1,60 @@
+@use "variable" as v;
+
+@mixin sm {
+  @media only screen and (min-width: 576px) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media only screen and (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media only screen and (min-width: 992px) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media only screen and (min-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media only screen and (min-width: 1400px) {
+    @content;
+  }
+}
+
+@mixin gradient($direction: 135deg, $color-1: v.$dGray, $color-2: v.$black) {
+  background-image: linear-gradient($direction, $color-1, $color-2);
+}
+
+@mixin outerGrow($x: 0, $y: 0, $blur: 20px, $color: rgba(v.$dGray, 0.1)) {
+  box-shadow: $x $y $blur $color;
+}
+
+@mixin transition($property: all, $duration: 0.3s, $timing-function: ease-in-out, $delay: 0s) {
+  transition-property: $property;
+  transition-duration: $duration;
+  transition-timing-function: $timing-function;
+  transition-delay: $delay;
+}
+
+@mixin ulReset {
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style-type: none;
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}

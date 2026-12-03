@@ -1,0 +1,1587 @@
+@charset "utf-8";
+@use "_module" as *;
+
+@forward "_module/animation";
+/*=============================================
+=            COMMON            =
+=============================================*/
+
+html {
+  font-size: 62.5%;
+  &.scroll-prevent {
+    overflow: hidden;
+  }
+}
+
+body {
+  background-color: $white;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 2;
+  font-family: "Noto Sans JP", 游ゴシック体, "Yu Gothic", YuGothic, Helvetica,
+    Arial, "ヒラギノ角ゴシック Pro", "Hiragino Kaku Gothic Pro", メイリオ,
+    Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  box-sizing: border-box;
+  letter-spacing: 0.15em;
+  font-feature-settings: "palt";
+  color: $black;
+  position: relative;
+  &.scroll-prevent {
+    overflow: hidden;
+  }
+  @include md {
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+}
+
+.pc {
+  display: none;
+  @include md {
+    display: block;
+  }
+}
+.sp {
+  display: block;
+  @include md {
+    display: none;
+  }
+}
+.tb {
+  display: none;
+  @include md {
+    display: block;
+  }
+  @include lg {
+    display: none;
+  }
+}
+
+.serif {
+  font-family: "Lora", serif;
+}
+
+.mincho {
+  font-family: "Noto Serif JP", serif;
+}
+
+.gothic {
+  font-family: 游ゴシック体, "Yu Gothic", YuGothic, Helvetica, Arial,
+    "ヒラギノ角ゴシック Pro", "Hiragino Kaku Gothic Pro", メイリオ, Meiryo,
+    Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  &:hover {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.text_center {
+  text-align: center;
+}
+
+.no-link {
+  pointer-events: none;
+}
+
+.maxContent {
+  max-width: $maxContentWidth;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.youtubeWrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  iframe {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+main#main {
+  overflow: clip;
+}
+
+.btn_center {
+  text-align: center;
+  margin-top: 20px;
+}
+.nomal_btn {
+  display: inline-block;
+  width: fit-content;
+  text-align: center;
+  text-decoration: none;
+  line-height: 62px;
+  outline: none;
+  color: $white;
+  border: 1px solid $gold;
+  background-color: $gold;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  border-radius: 50px;
+  font-family: "Noto Serif JP", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  padding: 0 5%;
+  &:hover {
+    color: $gold;
+    border: 1px solid $gold;
+    background-color: #00000000;
+  }
+}
+
+/*=============================================
+=            NAV            =
+=============================================*/
+
+#main-nav {
+  position: fixed;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
+  @include lg {
+    height: 100px;
+    transition: height 0.3s ease;
+
+    .navbar-brand {
+      #brand-logo {
+        width: 240px;
+        height: auto;
+        transition: width 0.3s ease;
+        margin-left: 15px;
+      }
+    }
+
+    // スクロール後
+    &.scrolled {
+      height: 80px;
+      .pcNavigation {
+        .contact {
+          a {
+            height: 80px;
+            transition: width 0.3s ease;
+          }
+        }
+      }
+
+      .navbar-brand {
+        #brand-logo {
+          width: 200px;
+        }
+      }
+    }
+  }
+
+  // ========================================
+  // PC Navigation
+  // ========================================
+
+  .pcNavigation {
+    // SPでは非表示
+    display: none;
+
+    .pcNavigationList {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      > li {
+        position: relative;
+        margin: 0;
+
+        > a {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 20px 15px;
+          color: #231815;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.4;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: opacity 0.3s ease;
+
+          &:hover {
+            opacity: 0.6;
+          }
+        }
+
+        // ----------------------------------------
+        // 下層メニューあり
+        // ----------------------------------------
+
+        &.has-submenu {
+          > a {
+            .arrow {
+              position: relative;
+              display: inline-block;
+              width: 8px;
+              height: 8px;
+              margin-top: -4px;
+              border-right: 1px solid #231815;
+              border-bottom: 1px solid #231815;
+              transform: rotate(45deg);
+              transition: transform 0.3s ease;
+            }
+          }
+          button {
+            display: none;
+          }
+
+          // ----------------------------------------
+          // 下層メニュー
+          // ----------------------------------------
+
+          .sub-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            z-index: 100;
+            min-width: 200px;
+            margin: 0;
+            padding: 10px 0;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 10px);
+            transition: opacity 0.3s ease, visibility 0.3s ease,
+              transform 0.3s ease;
+
+            li {
+              margin: 0;
+
+              a {
+                display: block;
+                padding: 12px 20px;
+                color: #231815;
+                font-size: 13px;
+                line-height: 1.5;
+                text-decoration: none;
+                white-space: nowrap;
+
+                &:hover {
+                  background: #f5f5f5;
+                }
+              }
+            }
+          }
+
+          // ----------------------------------------
+          // PCではホバーで下層メニュー表示
+          // ----------------------------------------
+
+          &:hover {
+            > a {
+              .arrow {
+                transform: rotate(225deg);
+              }
+            }
+
+            > .sub-menu {
+              opacity: 1;
+              visibility: visible;
+              transform: translate(-50%, 0);
+            }
+          }
+        }
+
+        // ----------------------------------------
+        // Entry
+        // ----------------------------------------
+
+        &.entry {
+          > a {
+            padding-right: 20px;
+            padding-left: 20px;
+            color: #fff;
+            background: #2e8246;
+          }
+        }
+
+        // ----------------------------------------
+        // Exhibitor
+        // ----------------------------------------
+
+        &.exhibitor {
+          > a {
+            padding-right: 20px;
+            padding-left: 20px;
+            color: #fff;
+            background: #231815;
+          }
+        }
+      }
+    }
+  }
+
+  // ========================================
+  // SP Menu Toggler
+  // ========================================
+
+  .togglerWrapper {
+    display: block;
+
+    .menuToggler {
+      cursor: pointer;
+
+      .barWrapper {
+        position: relative;
+        width: 30px;
+        height: 20px;
+
+        span {
+          position: absolute;
+          left: 0;
+          display: block;
+          width: 30px;
+          height: 1px;
+          background: #231815;
+          transition: all 0.3s ease;
+
+          &:first-child {
+            top: 5px;
+          }
+
+          &:last-child {
+            top: 15px;
+          }
+        }
+      }
+
+      .text {
+        margin-top: 6px;
+        font-size: 10px;
+        line-height: 1;
+        text-align: center;
+      }
+    }
+  }
+
+  // ========================================
+  // SP Modal Menu
+  // ========================================
+
+  #modalMenu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 999;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    .modalMenuWrapper {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 100px 30px 50px;
+
+      > ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li {
+          position: relative;
+          border-bottom: 1px solid #ddd;
+
+          > a {
+            position: relative;
+            display: block;
+            padding: 18px 55px 18px 0;
+            color: #231815;
+            font-size: 16px;
+            line-height: 1.4;
+            text-decoration: none;
+
+            span:not(.arrow) {
+              font-size: 11px;
+            }
+          }
+
+          // ----------------------------------------
+          // 下層メニューあり
+          // ----------------------------------------
+
+          &.has-submenu {
+            > a {
+              .arrow {
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                display: block;
+                width: 9px;
+                height: 9px;
+                border-right: 1px solid #231815;
+                border-bottom: 1px solid #231815;
+                transform: translateY(-70%) rotate(45deg);
+                transition: transform 0.3s ease;
+              }
+            }
+
+            // ----------------------------------------
+            // 下層メニュー開閉ボタン
+            // ----------------------------------------
+
+            .submenuToggle {
+              position: absolute;
+              top: 0;
+              right: 0;
+              z-index: 2;
+              width: 50px;
+              height: 65px;
+              padding: 0;
+              border: 0;
+              background: transparent;
+              cursor: pointer;
+
+              span {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                display: block;
+                width: 12px;
+                height: 12px;
+                border-right: 1px solid #231815;
+                border-bottom: 1px solid #231815;
+                transform: translate(-50%, -65%) rotate(45deg);
+                transition: transform 0.3s ease;
+              }
+            }
+
+            // ----------------------------------------
+            // 下層メニュー
+            // ----------------------------------------
+
+            .sub-menu {
+              display: none;
+              margin: 0;
+              padding: 0 0 10px;
+              list-style: none;
+
+              li {
+                a {
+                  display: block;
+                  padding: 10px 20px;
+                  color: #555;
+                  font-size: 13px;
+                  text-decoration: none;
+                  background: #f7f7f7;
+                }
+              }
+            }
+
+            // ----------------------------------------
+            // 開いた状態
+            // ----------------------------------------
+
+            &.is-open {
+              > a {
+                .arrow {
+                  transform: translateY(-30%) rotate(225deg);
+                }
+              }
+
+              .submenuToggle {
+                span {
+                  transform: translate(-50%, -35%) rotate(225deg);
+                }
+              }
+
+              > .sub-menu {
+                display: block;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ========================================
+  // SP Menu Open
+  // ========================================
+
+  &.menu-open {
+    #modalMenu {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .togglerWrapper {
+      position: relative;
+      z-index: 1000;
+
+      .barWrapper {
+        span {
+          &:first-child {
+            top: 10px;
+            transform: rotate(45deg);
+          }
+
+          &:last-child {
+            top: 10px;
+            transform: rotate(-45deg);
+          }
+        }
+      }
+
+      .text {
+        font-size: 0;
+
+        &::after {
+          content: "Close";
+          font-size: 10px;
+        }
+      }
+    }
+  }
+
+  // ========================================
+  // LG：992px以上 → PC Navigation
+  // ========================================
+
+  @include lg {
+    .pcNavigation {
+      display: block;
+      margin-left: auto;
+
+      // お問い合わせボタン
+      .contact {
+        margin-left: 30px;
+
+        a {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 160px;
+          height: 100px;
+          padding: 0 25px;
+          background: $green;
+          color: $white !important;
+          text-decoration: none;
+          font-weight: 600;
+          transition: opacity 0.3s ease;
+          margin-left: 20px;
+
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+
+    .togglerWrapper {
+      display: none;
+    }
+
+    #modalMenu {
+      display: none;
+    }
+  }
+
+  // ========================================
+  // XL：1200px以上
+  // ========================================
+
+  @include xl {
+    .pcNavigation {
+      .pcNavigationList {
+        > li {
+          > a {
+            padding: 22px 18px;
+            font-size: 14px;
+          }
+
+          &.entry,
+          &.exhibitor {
+            > a {
+              padding-right: 22px;
+              padding-left: 22px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ========================================
+  // XXL：1400px以上
+  // ========================================
+
+  @include xxl {
+    .pcNavigation {
+      .pcNavigationList {
+        > li {
+          > a {
+            padding-right: 20px;
+            padding-left: 20px;
+            font-size: 15px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/*=====  End of NAV  ======*/
+
+/*=============================================
+=            ORNAMENT            =
+=============================================*/
+
+/*----------  RECTANGLE  ----------*/
+.rectangleWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  transform: translate(-75%, -75%);
+  width: 45px;
+  height: 45px;
+  span {
+    width: 30px;
+    height: 30px;
+    top: 50;
+    left: 50%;
+    display: block;
+    content: "";
+    background-color: $lMagenta;
+    mix-blend-mode: multiply;
+    position: absolute;
+    &:first-child {
+      transform: translate(-25%, 0%);
+    }
+    &:last-child {
+      transform: translate(-75%, 50%);
+    }
+  }
+}
+
+/*=====  End of ORNAMENT  ======*/
+
+/*=============================================
+=            SECTION TITLE            =
+=============================================*/
+.sectionTitleWrapper {
+  text-align: center;
+  margin-bottom: 30px;
+  @include md {
+    margin-bottom: 60px;
+  }
+  &.left {
+    text-align: left;
+    .bar {
+      margin-left: 0;
+    }
+  }
+  .sectionTitle {
+    font-size: 3.6rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0;
+    line-height: 0.8em;
+    color: $gold;
+    font-family: "Orbitron", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    @include md {
+      font-size: 4.8rem;
+    }
+    span {
+      font-size: 40%;
+      font-family: "Noto Sans JP", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 700;
+      font-style: normal;
+    }
+  }
+  .bar {
+    width: 60px;
+    height: 1px;
+    background-color: $dGray;
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.con_tit {
+  background: $dGray;
+  color: $white;
+  width: 100%;
+  padding: 15px 20px;
+  font-family: "Noto Serif JP", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  margin-bottom: 30px;
+  border-radius: 3px;
+}
+
+/*=====  End of SECTION TITLE  ======*/
+
+/*=============================================
+=            breadcrumb            =
+=============================================*/
+#breadcrumb {
+  .breadcrumb_area {
+    padding: 1rem 0;
+    font-size: 1rem;
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      &:not(:last-child)::after {
+        content: "/";
+        margin-left: 0.5rem;
+        color: $green;
+      }
+    }
+
+    a {
+      color: $green;
+      text-decoration: none;
+      transition: opacity 0.3s;
+
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+
+    .current {
+      color: $txt_black;
+    }
+  }
+}
+
+/*=====  End of breadcrumb  ======*/
+
+/*=============================================
+=            HEROHEAD            =
+=============================================*/
+#herohead {
+  background-size: contain;
+  background-attachment: inherit;
+  background-position: center center;
+  background-repeat: inherit;
+  position: relative;
+  height: 250px;
+  @include md {
+    height: 420px;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    position: relative;
+    margin-top: 100px;
+  }
+  .overlayer {
+    background-color: rgba(0, 0, 0, 0);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    .head_titarea {
+      position: absolute;
+      display: inline-block;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      right: 0;
+      margin: auto;
+      width: 90%;
+      text-align: center;
+      line-height: 1.2em;
+      .pageTitle {
+        font-size: 1.3rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 0;
+        line-height: 1.3;
+        color: $white;
+        font-family: "ab-kokoro-no3", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        @include md {
+          font-size: 1.3rem;
+        }
+      }
+      .pageJPTitle {
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        color: $white;
+        font-size: 5rem;
+        letter-spacing: 0.15em;
+        line-height: 1.5em;
+      }
+    }
+  }
+  &.subPage {
+    padding-top: 150px;
+    padding-bottom: 50px;
+    position: relative;
+    z-index: 1;
+    @include md {
+      padding-top: 200px;
+      padding-bottom: 80px;
+    }
+  }
+  &.subPage02 {
+    @extend .subPage;
+    .pageTitleWrapper {
+      position: relative;
+    }
+    .pageTitle {
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 4rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0;
+      line-height: 1.3;
+      @include md {
+        font-size: 6rem;
+      }
+    }
+    .pageJPTitle {
+      color: $lMagenta;
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      @include md {
+        font-size: 1.7rem;
+      }
+    }
+    .bar {
+      width: 60px;
+      height: 1px;
+      background-color: $dGray;
+      margin-top: 10px;
+      margin-left: 0;
+      margin-right: auto;
+    }
+  }
+}
+
+/*=====  End of HEROHEAD  ======*/
+
+/*=============================================
+=            BUTTON            =
+=============================================*/
+
+/*----------  MORE BTN  ----------*/
+.moreBtnWrapper {
+  width: 250px;
+  position: relative;
+  z-index: 1;
+  @include md {
+    width: 300px;
+  }
+  .moreBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    background-color: $black;
+    height: 60px;
+    border: 1px solid $gold;
+    color: $gold;
+    border-radius: 50px;
+    font-family: "Noto Serif JP", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    @include md {
+      height: 74px;
+    }
+    svg {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: auto;
+      right: 20px;
+      transform: translate(0%, -50%);
+      z-index: 1;
+    }
+  }
+}
+
+/*=====  End of BUTTON  ======*/
+
+/*=============================================
+=            PAGENATION            =
+=============================================*/
+#paginationArea {
+  padding-top: 130px;
+  #pagination {
+    .paginationWrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+
+      .pageLink {
+        font-weight: bold;
+        font-size: 1.8rem;
+        border: 2px solid $magenta;
+        border-radius: 50px;
+        margin: 5px;
+        color: $magenta;
+        text-align: center;
+
+        @include md {
+          margin: 10px;
+        }
+        &.current {
+          background-color: $magenta;
+          color: $white;
+          border-color: $magenta;
+        }
+        &.next,
+        &.prev {
+          font-weight: bold;
+          font-size: 1rem;
+          padding: 1px 5px;
+          border: none;
+          border-radius: 0;
+        }
+        &.dots {
+          border: none;
+        }
+
+        .circle {
+          width: 33px;
+          height: 33px;
+          text-align: center;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          @include md {
+            width: 44px;
+            height: 44px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/*=====  End of PAGENATION  ======*/
+
+/*=============================================
+=            CONTACT SECTION            =
+=============================================*/
+#contactSection {
+  margin-top: 80px;
+  margin-bottom: 60px;
+  @include md {
+    margin-top: 150px;
+    margin-bottom: 120px;
+  }
+  .contactBtnWrapper {
+    display: block;
+    padding-top: 30px;
+    padding-bottom: 30px;
+
+    position: relative;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+
+    margin-left: 15px;
+    margin-right: 15px;
+    border-top: 2px solid $lGray;
+    border-bottom: 2px solid $lGray;
+    color: $dGray;
+    @include transition();
+    @include md {
+      padding-top: 60px;
+      padding-bottom: 60px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    > .inner {
+      position: relative;
+      z-index: 1;
+      .contactTitle {
+        font-size: 2.8rem;
+        font-weight: 600;
+        @include md {
+          font-size: 4rem;
+        }
+      }
+      .dscBox {
+        font-weight: 700;
+        font-size: 1.2rem;
+        @include sm {
+          font-size: 1.4rem;
+        }
+        @include md {
+          font-size: 1.8rem;
+        }
+      }
+    }
+    .arrow {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: auto;
+      right: 0;
+      transform: translate(-10%, -50%);
+      z-index: 1;
+      @include transition();
+      svg {
+        width: 45px;
+        @include md {
+          width: auto;
+        }
+      }
+    }
+    &:hover {
+      color: $magenta;
+      border-color: $lMagenta;
+      .arrow {
+        transform: translate(0%, -50%);
+      }
+    }
+  }
+}
+
+/*=====  End of CONTACT SECTION  ======*/
+
+/*=============================================
+=            FOOTER            =
+=============================================*/
+
+.footer {
+  &Recruit {
+    background: #fff;
+    .row {
+      margin: 0;
+    }
+    &__item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      padding: 30px;
+      color: $txt_black;
+      text-decoration: none;
+      transition: opacity 0.4s ease;
+      margin: 0;
+      padding: 0;
+      &:hover {
+        opacity: 0.7;
+        color: $txt_black;
+      }
+      &--recruit {
+        background: linear-gradient(135deg, #9bd3c0, #9ccbf0);
+        color: $white;
+        &:hover {
+          color: $white;
+        }
+      }
+    }
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    &__title {
+      margin-bottom: 10px;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+    }
+    &__text {
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+    }
+    &__logo {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    &__logo--en {
+    }
+
+    // ==============================================
+    // 576px〜
+    // ==============================================
+
+    @include sm {
+      &__item {
+        min-height: 160px;
+      }
+
+      &__title {
+        font-size: 24px;
+      }
+
+      &__logo {
+        font-size: 30px;
+      }
+    }
+
+    // ==============================================
+    // 768px〜
+    // ==============================================
+
+    @include md {
+      &__item {
+        min-height: 150px;
+
+        border-right: 1px solid $lgreen;
+        border-bottom: 0;
+      }
+
+      &__title {
+        font-size: 23px;
+      }
+
+      &__logo {
+        font-size: 28px;
+      }
+    }
+
+    // ==============================================
+    // 992px〜
+    // ==============================================
+
+    @include lg {
+      &__item {
+        min-height: 150px;
+      }
+
+      &__logo {
+        font-size: 30px;
+      }
+    }
+  }
+
+  // ==================================================
+  // メインフッター
+  // ==================================================
+
+  &Main {
+    position: relative;
+    background: $txt_black;
+    color: $white;
+    padding: 60px 0 25px;
+
+    // ----------------------------------------------
+    // 会社情報
+    // ----------------------------------------------
+    .footerCompany {
+      &__logo {
+        display: inline-block;
+        margin-bottom: 25px;
+        img {
+          display: block;
+          width: 240px;
+          height: auto;
+        }
+      }
+      &__address {
+        margin: 0 0 10px;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.4rem;
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+      }
+
+      &__tel {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+        line-height: 1.3;
+        &Icon {
+          margin-right: 10px;
+          font-size: 18px;
+        }
+        a {
+          color: $white;
+          font-family: serif;
+          font-weight: 400;
+          font-style: normal;
+          font-size: 2.3rem;
+          text-decoration: none;
+          letter-spacing: 0.03em;
+        }
+      }
+      &__hours {
+        margin-left: 10px;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.2rem;
+      }
+      // SNS
+      &__sns {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+        a {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 30px;
+          height: 30px;
+          color: $white;
+          transition: opacity 0.3s ease;
+          &:hover {
+            opacity: 0.6;
+          }
+        }
+      }
+      // ボタン
+      &__button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 350px;
+        min-height: 66px;
+        margin-bottom: 10px;
+        border: 1px solid $white;
+        border-radius: 4px;
+        color: $white;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.6rem;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition: background 0.4s ease, color 0.4s ease;
+        &:hover {
+          background: $white;
+          color: $txt_black;
+        }
+      }
+      &__downloadIcon {
+        margin-right: 10px;
+        font-size: 20px;
+      }
+      &__note {
+        max-width: 350px;
+        margin: 10px 0 0;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.1rem;
+        line-height: 2;
+        text-align: center;
+        color: $white;
+      }
+    }
+
+    // ----------------------------------------------
+    // ナビゲーション
+    // ----------------------------------------------
+
+    .footerNav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 50px;
+      &__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        > li {
+          margin-bottom: 16px;
+          > a {
+            display: flex;
+            align-items: center;
+            color: $white;
+            font-family: "tot-shizukamin-stdn", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+            &:hover {
+              opacity: 0.6;
+            }
+          }
+        }
+        ul {
+          margin: 8px 0 0 20px;
+          padding: 0;
+          list-style: none;
+          li {
+            margin-bottom: 7px;
+            line-height: 1.2em;
+            a {
+              color: $white;
+              font-family: "tot-shizukamin-stdn", sans-serif;
+              font-weight: 400;
+              font-style: normal;
+              font-size: 1.2rem;
+              text-decoration: none;
+              opacity: 0.9;
+              &:hover {
+                opacity: 0.6;
+              }
+              &::before {
+                content: "・";
+              }
+            }
+          }
+        }
+      }
+      &__arrow {
+        margin-right: 8px;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+    }
+
+    // ----------------------------------------------
+    // コピーライト
+    // ----------------------------------------------
+    .footerBottom {
+      margin-top: 60px;
+      text-align: center;
+      p {
+        margin: 0;
+        font-family: "ab-kokoro-no3", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+        color: $white;
+      }
+    }
+
+    // ----------------------------------------------
+    // TOPボタン
+    // ----------------------------------------------
+    .footerTop {
+      position: absolute;
+      top: 55px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: $green;
+      color: $white;
+      text-decoration: none;
+      transition: background 0.4s ease, transform 0.4s ease;
+      &:hover {
+        background: $green;
+        transform: translateY(-5px);
+        color: $white;
+      }
+      &__arrow {
+        font-size: 18px;
+        line-height: 1;
+      }
+      &__text {
+        margin-top: 3px;
+        font-family: "ab-kokoro-no3", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+      }
+    }
+
+    // ==================================================
+    // 576px〜
+    // ==================================================
+    @include sm {
+      padding-top: 70px;
+      .footerCompany {
+        &__tel {
+          flex-wrap: nowrap;
+        }
+        &__button {
+          max-width: 380px;
+        }
+      }
+      .footerNav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+    }
+    // ==================================================
+    // 768px〜
+    // ==================================================
+    @include md {
+      padding: 70px 0 25px;
+      .footerCompany {
+        &__logo {
+          img {
+            width: 230px;
+          }
+        }
+      }
+      .footerNav {
+        margin-top: 0;
+      }
+      .footerBottom {
+        margin-top: 70px;
+      }
+    }
+
+    // ==================================================
+    // 992px〜
+    // ==================================================
+    @include lg {
+      padding: 70px 0 25px;
+      .footerCompany {
+        padding-right: 50px;
+      }
+      .footerNav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 50px;
+      }
+      .footerBottom {
+        margin-top: 50px;
+      }
+      .footerTop {
+        top: 55px;
+        right: 40px;
+      }
+    }
+
+    // ==================================================
+    // 1200px〜
+    // ==================================================
+    @include xl {
+      .footerCompany {
+        padding-right: 80px;
+      }
+      .footerNav {
+        padding-right: 100px;
+      }
+    }
+
+    // ==================================================
+    // 1400px〜
+    // ==================================================
+
+    @include xxl {
+      .footerTop {
+        right: 50px;
+      }
+    }
+  }
+}
+/*=====  End of FOOTER  ======*/
+
+// ==================================================
+// loading
+// ==================================================
+.loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999999999999999;
+  background-color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeOut 1.5s 2.5s forwards;
+
+  &__logo {
+    opacity: 0;
+    animation: logo_fade 2s 0.5s forwards;
+    width: 75%;
+    @include lg {
+      width: 500px;
+    }
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes logo_fade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+/*=====  End of loading  ======*/

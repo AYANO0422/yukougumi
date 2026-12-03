@@ -1,0 +1,45 @@
+<?php
+/**
+ * The template for displaying all pages
+ *
+ * This is the template that displays all pages by default.
+ * Please note that this is the WordPress construct of pages
+ * and that other 'pages' on your WordPress site will use a
+ * different template.
+ *
+ * @package Understrap
+ */
+
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
+get_header();
+$the_theme = wp_get_theme();
+$version = "?ver=".$the_theme->get( 'Version' );
+
+?>
+
+<div id="page-wrapper">
+  <div id="content" tabindex="-1">
+	<main class="site-main" id="main">
+	  <section id="herohead">
+		<div class="overlayer">
+		  <div class="head_titarea">
+			<div class="pageJPTitle">保有機器</div><!-- /.pageJPTitle --> 
+			  <h1 class="pageTitle">Construction Equipment</h1><!-- /.pageTitle -->
+			</div><!-- /.head_titarea -->
+		  </div><!-- /.overlayer -->
+	  </section><!-- /#herohead -->
+	  
+
+	  
+
+
+
+
+
+  </div><!-- #content -->
+</div><!-- #page-wrapper -->
+
+<?php
+get_template_part('footer2');

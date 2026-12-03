@@ -1,0 +1,757 @@
+@charset "utf-8";
+@use "../../common/sass/_module" as *;
+
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 3rem;
+  h1 {
+    font-size: 4.5rem;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  span {
+    display: block;
+    width: 35px;
+    height: 2px;
+    background: $green;
+    margin: 1rem auto 0;
+  }
+}
+
+h2 {
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 3.5rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  margin: 0;
+}
+h3 {
+  font-size: 3rem;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  border-left: 10px solid $green;
+  padding-left: 2rem;
+  margin-bottom: 4rem;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+h4 {
+  font-size: 2.5rem;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  margin-bottom: 4rem;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/*=============================================
+=            HEROHEAD            =
+=============================================*/
+#herohead {
+  background-image: url(../img/service_back.jpg);
+}
+
+/*=====  End of HEROHEAD  ======*/
+
+#company {
+  background: linear-gradient(135deg, #fbfefe, #e6f7f4, #f3faf7, #e6f3f0);
+  background-size: 300% 300%;
+  animation: gradientFlow 3s ease infinite;
+
+  .txt {
+    font-size: 1.6rem;
+    line-height: 2.2;
+    color: $txt_black;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    p {
+      margin-bottom: 3.5rem;
+    }
+  }
+  /*=============================================
+=            vision            =
+=============================================*/
+  .visionConcept {
+    padding: 5rem 0 4rem;
+    &__inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 3.5rem;
+      line-height: 1.5;
+      letter-spacing: 0.08em;
+      margin-bottom: 5rem;
+    }
+    &__text {
+      font-size: 1.6rem;
+      line-height: 2.2;
+      color: $txt_black;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.08em;
+      p {
+        margin-bottom: 3.5rem;
+      }
+    }
+  }
+  .visionPolicy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: $white;
+    border-radius: 8px;
+    padding: 3.5rem 4.5rem;
+    margin-top: 8rem;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+
+    &__content {
+      .policy_tit {
+        font-size: 3.5rem;
+        margin-bottom: 2rem;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &::before {
+          content: "";
+          display: inline-block;
+          width: 25px;
+          height: 25px;
+          border: 2px solid $green;
+          border-radius: 50%;
+          background: radial-gradient(circle, $green 0 8px, transparent 9px);
+          flex-shrink: 0;
+        }
+      }
+      p {
+        font-size: 1.4rem;
+        line-height: 2;
+        color: $txt_black;
+        margin-bottom: 0;
+      }
+    }
+
+    &__image {
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+  .visionPhoto {
+    background-image: url(../img/vision/vision_photo.jpg);
+    background-size: cover;
+    background-attachment: inherit;
+    background-position: center center;
+    background-repeat: inherit;
+    position: relative;
+    height: 250px;
+    @include md {
+      height: 420px;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+  }
+  .companyMessage {
+    padding: 8rem 0;
+    &__inner {
+      max-width: 900px;
+      margin: 0 auto 8rem;
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    &__text {
+      font-size: 1.4rem;
+      line-height: 2.5;
+      color: $txt_black;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.08em;
+    }
+
+    &__profile {
+      width: 80%;
+      margin: 0 auto;
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+      .position {
+        font-size: 1.2rem;
+        margin: 1.5rem 0 0.3rem;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.5;
+      }
+      .name {
+        font-size: 2.5rem;
+        letter-spacing: 0.1em;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.8;
+        span {
+          font-size: 1.3rem;
+          color: $green;
+          margin-left: 0.5rem;
+          font-family: "ab-kokoro-no3", sans-serif;
+          font-weight: 400;
+          font-style: normal;
+          letter-spacing: 0.08em;
+        }
+      }
+    }
+    &__photo {
+      width: 50%;
+      margin: 0 auto;
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+    }
+  }
+
+  // PC
+  @media (min-width: 768px) {
+    .sectionTitle {
+      margin-bottom: 6rem;
+      h1 {
+        font-size: 5.5rem;
+      }
+      h2 {
+        font-size: 3.5rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        margin: 0;
+      }
+    }
+    .visionConcept {
+      padding: 8rem 0;
+      h2 {
+        font-size: 4.5rem;
+      }
+      &__text {
+        font-size: 1.5rem;
+      }
+    }
+    .visionPolicy {
+      flex-direction: row;
+      align-items: center;
+      gap: 3rem;
+      &__content {
+        flex: 1;
+      }
+      &__image {
+        width: 35%;
+      }
+    }
+    .visionPhoto {
+      img {
+        height: auto;
+        max-height: 500px;
+      }
+    }
+    .companyMessage {
+      padding: 8rem 0;
+      &__inner > h3 {
+        font-size: 3rem;
+      }
+      &__content {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 3rem;
+      }
+      &__text {
+        flex: 1;
+      }
+      &__profile {
+        width: 35%;
+        margin: 0;
+      }
+      &__photo {
+        width: 50%;
+        margin: 0;
+      }
+    }
+  }
+}
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+/*=====  End of vision  ======*/
+
+.companyNav {
+  padding: 6rem 0;
+  background: #f6fdfd;
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    li {
+      flex: 1;
+    }
+  }
+  .arrowLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: $txt_black;
+    text-decoration: none;
+    font-size: 1.6rem;
+
+    .arrowLinkText {
+      position: relative;
+      display: inline-block;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.05em;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 1px;
+        background: $green;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    .arrowLinkArrow {
+      position: relative;
+      display: block;
+      width: 35px;
+      height: 6px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+      &::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 1px;
+        width: 30px;
+        height: 1px;
+        background: currentColor;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 1px;
+        width: 6px;
+        height: 1px;
+        background: currentColor;
+        transform: rotate(45deg);
+        transform-origin: right center;
+      }
+    }
+
+    &:hover {
+      .arrowLinkText {
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+
+      .arrowLinkText {
+        transform: translateX(7px);
+        transition: 0.2s ease-in-out;
+      }
+
+      .arrowLinkArrow {
+        transform: translateX(7px);
+      }
+    }
+  }
+
+  @media (min-width: 768px) {
+    padding: 7rem 0;
+
+    &__list {
+      flex-direction: row;
+      justify-content: center;
+      gap: 6rem;
+    }
+
+    .arrowLink {
+      font-size: 1.5rem;
+      white-space: nowrap;
+    }
+  }
+}
+
+/*=============================================
+=            companyProfile            =
+=============================================*/
+.companyProfile {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8rem 0;
+
+  &__table {
+    width: 100%;
+    margin: 0 0 6rem;
+    border-top: 1px solid $lGray;
+    border-left: 1px solid $lGray;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.1em;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 30% 70%;
+
+    dt,
+    dd {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 1.5rem 2rem;
+      border-right: 1px solid $lGray;
+      border-bottom: 1px solid $lGray;
+      font-size: 1.4rem;
+      line-height: 1.8;
+    }
+
+    dt {
+      justify-content: center;
+      background: $green;
+      color: $white;
+      font-weight: 600;
+    }
+
+    dd {
+      background: $white;
+      color: $txt_black;
+
+      a {
+        color: $blue;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  // スマホ
+  @media (max-width: 767px) {
+    &__row {
+      grid-template-columns: 1fr;
+
+      dt,
+      dd {
+        padding: 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+.businessContent {
+  padding: 4rem 0 5rem;
+
+  &__inner,
+  &__inner2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 2rem 1.5rem;
+    margin-bottom: 6rem;
+    border-radius: 10px;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.1em;
+    h4 {
+      position: relative;
+      grid-column: 1 / -1;
+      width: 100%;
+      padding-left: 2rem;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 2.5rem;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 15px;
+        height: 2px;
+        background: $green;
+      }
+      span {
+        font-size: 1.5rem;
+      }
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        position: relative;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        line-height: 1.8;
+        letter-spacing: 0.08em;
+        color: $txt_black;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.7em;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: $green;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  // PC
+  @media (min-width: 768px) {
+    padding: 5rem 0 6rem;
+    &__inner {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    &__inner2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__inner,
+    &__inner2 {
+      gap: 2rem;
+      padding: 3.5rem 3rem;
+
+      ul li {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+      }
+    }
+  }
+
+  @media (min-width: 1200px) {
+    &__inner {
+      padding: 4rem 4.5rem;
+    }
+  }
+}
+
+.initiatives {
+  padding: 5rem 0 4rem;
+  &__inner {
+    max-width: 900px;
+    margin: 0 auto 8rem;
+  }
+  h2 {
+    font-size: 3.5rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    margin-bottom: 5rem;
+  }
+  &__text {
+    font-size: 1.6rem;
+    line-height: 2.2;
+    color: $txt_black;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    p {
+      margin-bottom: 3.5rem;
+    }
+  }
+}
+.initiativesAbout {
+  margin-top: 6rem;
+  &__whiteback {
+    display: grid;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 2rem 3.5rem;
+    margin-bottom: 6rem;
+    border-radius: 10px;
+    margin: 5px;
+  }
+  h4 {
+    position: relative;
+    width: 100%;
+    padding-left: 2rem;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 2px;
+      background: $green;
+    }
+  }
+  a {
+    img {
+      margin-bottom: 2rem;
+    }
+    &:hover {
+      opacity: 0.8;
+      transition: 0.2s ease-in-out;
+    }
+  }
+
+  p {
+    font-size: 1.2rem;
+    font-family: "tot-shizukamin-stdn", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.08em;
+  }
+}
+/*=====  End of companyProfile  ======*/
+
+/*=============================================
+=            access            =
+=============================================*/
+#access {
+  padding: 5rem 0 8rem;
+  .accessMap {
+    width: 100%;
+    height: 300px;
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .accessInfo {
+    padding: 2rem 1rem;
+    h2 {
+      font-size: 3rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+    }
+
+    &__item {
+      margin-bottom: 1.5rem;
+
+      span {
+        display: block;
+        font-size: 1.5rem;
+        letter-spacing: 0.15em;
+        color: $green;
+        margin-bottom: 0.5rem;
+        font-family: "ab-kokoro-no3", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      p {
+        font-size: 0.9rem;
+        line-height: 2;
+        margin: 0;
+        color: $txt_black;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.3s;
+
+        &:hover {
+          color: $green;
+        }
+      }
+    }
+  }
+
+  // PC
+  @media (min-width: 768px) {
+    padding: 6rem 0 8rem;
+    .accessMap {
+      height: 350px;
+    }
+    .accessInfo {
+      padding: 2rem 3rem;
+      h2 {
+        font-size: 3rem;
+      }
+      &__item {
+        margin-bottom: 2rem;
+        p {
+          font-size: 1.5rem;
+        }
+      }
+    }
+  }
+}
+/*=====  End of companyProfile  ======*/
