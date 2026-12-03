@@ -249,11 +249,7 @@ if ( is_front_page() || is_page('top') ) {
         $the_theme->get('Version')
     );
 }
-    //Ticket
-    if (is_page('ticket')){
-        wp_enqueue_style( 'ticket-style', get_stylesheet_directory_uri(). '/assets/ticket/css/custom.css', array(),$the_theme->get( 'Version' ));
-        wp_enqueue_script( 'ticket-js', get_stylesheet_directory_uri() . '/assets/ticket/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-    }
+
     // COMPANY
     if (is_page('company') || is_page('vision')|| is_page('features')|| is_page('aboutus')|| is_page('history')|| is_page('initiatives')) {
     wp_enqueue_style(
@@ -311,46 +307,22 @@ if (is_post_type_archive('news') || is_singular('news') || is_tax('news_cat')) {
 		wp_enqueue_script( 'works-js', get_stylesheet_directory_uri() . '/assets/works/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
 		wp_enqueue_style( 'works-style', get_stylesheet_directory_uri(). '/assets/works/css/custom.css', array(),$the_theme->get( 'Version' ));
     }    
-    //EQUIPMENT
-    if (is_page('equipment')){
-		wp_enqueue_script( 'equipment-js', get_stylesheet_directory_uri() . '/assets/equipment/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-		wp_enqueue_style( 'equipment-style', get_stylesheet_directory_uri(). '/assets/equipment/css/custom.css', array(),$the_theme->get( 'Version' ));
-    } 
+
 
     //PRIVACY POLICY
     if (is_page('privacy-policy')){
         wp_enqueue_script( 'policy-js', get_stylesheet_directory_uri() . '/assets/policy/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
         wp_enqueue_style( 'policy-style', get_stylesheet_directory_uri(). '/assets/policy/css/custom.css', array(),$the_theme->get( 'Version' ));
     }
-    //Contestant
-    if (is_page('contestants')){
-		wp_enqueue_script( 'contestants-js', get_stylesheet_directory_uri() . '/assets/contestants/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-		wp_enqueue_style( 'contestants-style', get_stylesheet_directory_uri(). '/assets/contestants/css/custom.css', array(),$the_theme->get( 'Version' ));
-    }
-    
-    //Results
-	if(is_post_type_archive('results') || is_singular('results') || is_tax('results_cat')) {
-		wp_enqueue_script( 'results-js', get_stylesheet_directory_uri() . '/assets/results/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-        wp_enqueue_script( 'results-js2', get_stylesheet_directory_uri() . '/assets/results/js/lightbox.min.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-		wp_enqueue_style( 'results-style', get_stylesheet_directory_uri(). '/assets/results/css/custom.css', array(),$the_theme->get( 'Version' ));
-        wp_enqueue_style( 'results-style2', get_stylesheet_directory_uri(). '/assets/results/css/lightbox.css', array(),$the_theme->get( 'Version' ));
-    }
+
+
     //Contact
     if (is_page('contact')|| is_page("thanks")){
         wp_enqueue_style( 'form-style', get_stylesheet_directory_uri(). '/assets/common/css/form.min.css', array(),$the_theme->get( 'Version' ));
         wp_enqueue_script( 'contact-js', get_stylesheet_directory_uri() . '/assets/contact/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
         wp_enqueue_style( 'contact-style', get_stylesheet_directory_uri(). '/assets/contact/css/custom.css', array(),$the_theme->get( 'Version' ));
     }
-    //Freshman
-    if (is_page('freshman')){
-        wp_enqueue_style( 'freshman-style', get_stylesheet_directory_uri(). '/assets/freshman/css/custom.css', array(),$the_theme->get( 'Version' ));
-        wp_enqueue_script( 'freshman-js', get_stylesheet_directory_uri() . '/assets/freshman/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-    }
-    //FAQ
-    if (is_page('qa')){
-        wp_enqueue_style( 'faq-style', get_stylesheet_directory_uri(). '/assets/faq/css/custom.css', array(),$the_theme->get( 'Version' ));
-        wp_enqueue_script( 'faq-js', get_stylesheet_directory_uri() . '/assets/faq/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-    }
+
 
 
 	
