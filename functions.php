@@ -101,3 +101,22 @@ require_once( 'assets/custom-post-type.php' );
 require_once( 'assets/custom.php' );
 
 
+
+
+/**
+ * News archive settings
+ */
+function yukougumi_news_archive_query( $query ) {
+
+    if ( is_admin() || ! $query->is_main_query() ) {
+        return;
+    }
+
+    if ( $query->is_post_type_archive( 'news' ) || $query->is_tax( 'news_cat' ) ) {
+        $query->set( 'posts_per_page', 12 );
+        $query->set( 'orderby', 'date' );
+        $query->set( 'order', 'DESC' );
+    }
+
+}
+add_action( 'pre_get_posts', 'yukougumi_news_archive_query' );

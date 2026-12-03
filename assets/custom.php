@@ -130,24 +130,43 @@ function xx_paginate_number ($format ) {
 }
 
 
-//投稿数の変更
-add_action( 'pre_get_posts', 'my_custom_query_vars' );
-function my_custom_query_vars( $query ) {
-	/* @var $query WP_Query */
-	if ( !is_admin() && $query->is_main_query()) {
-		if ( is_post_type_archive('contestant') || is_tax('contestant_cat')) {
-			$query->set( 'posts_per_page' , 12);//表示したい数
-		}
 
-        if ( is_post_type_archive('news') || is_tax('news_cat')) {
-			$query->set( 'posts_per_page' , 12);//表示したい数
-		}
-        if ( is_post_type_archive('results') || is_tax('results_cat')) {
-			$query->set( 'posts_per_page' , 12);//表示したい数
-		}
-	}
-	return $query;
+/**
+ * 投稿一覧の表示件数設定
+ */
+function my_custom_query_vars( $query ) {
+
+    if ( is_admin() || ! $query->is_main_query() ) {
+        return;
+    }
+
+    // カスタム投稿タイプ・カテゴリー一覧
+    $archive_post_types = array(
+        'contestant',
+        'news',
+        'results',
+    );
+
+    foreach ( $archive_post_types as $post_type ) {
+
+        $taxonomy = $post_type . '_cat';
+
+        if (
+            $query->is_post_type_archive( $post_type ) ||
+            $query->is_tax( $taxonomy )
+        ) {
+            $query->set( 'posts_per_page', 12 );
+            $query->set( 'orderby', 'date' );
+            $query->set( 'order', 'DESC' );
+
+            break;
+        }
+    }
+
 }
+
+add_action( 'pre_get_posts', 'my_custom_query_vars' );
+
 
 
 
@@ -198,10 +217,7 @@ function custom_addon_css_js() {
     wp_enqueue_style( 'custom-style2', get_stylesheet_directory_uri(). '/assets/common/css/fenrir.css', array(),$the_theme->get( 'Version' ));
 	
 	//INDEX
-    // INDEX
-
 if ( is_front_page() || is_page('top') ) {
-
     // Swiper CSS
     wp_enqueue_style(
         'swiper-style',
@@ -209,7 +225,6 @@ if ( is_front_page() || is_page('top') ) {
         array(),
         null
     );
-
     // Swiper JS
     wp_enqueue_script(
         'swiper-js',
@@ -218,7 +233,6 @@ if ( is_front_page() || is_page('top') ) {
         null,
         true
     );
-
     // Index JS
     wp_enqueue_script(
         'index-js',
@@ -227,7 +241,6 @@ if ( is_front_page() || is_page('top') ) {
         $the_theme->get('Version'),
         true
     );
-
     // Index CSS
     wp_enqueue_style(
         'index-style',
@@ -235,7 +248,6 @@ if ( is_front_page() || is_page('top') ) {
         array('swiper-style'),
         $the_theme->get('Version')
     );
-
 }
     //Ticket
     if (is_page('ticket')){
@@ -274,6 +286,25 @@ if ( is_front_page() || is_page('top') ) {
             true
         );
         }
+    // News
+if (is_post_type_archive('news') || is_singular('news') || is_tax('news_cat')) {
+    $news_css_path = get_stylesheet_directory() . '/assets/news/css/custom.css';
+
+    wp_enqueue_style(
+        'news-style',
+        get_stylesheet_directory_uri() . '/assets/news/css/custom.css',
+        array(),
+        file_exists($news_css_path) ? filemtime($news_css_path) : $the_theme->get('Version')
+    );
+
+    wp_enqueue_script(
+        'news-js',
+        get_stylesheet_directory_uri() . '/assets/news/functions.js',
+        array('jquery'),
+        $the_theme->get('Version'),
+        true
+    );
+}
 
     //WORKS
 	if(is_post_type_archive('works') || is_singular('works') || is_tax('works_cat')) {
@@ -296,11 +327,7 @@ if ( is_front_page() || is_page('top') ) {
 		wp_enqueue_script( 'contestants-js', get_stylesheet_directory_uri() . '/assets/contestants/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
 		wp_enqueue_style( 'contestants-style', get_stylesheet_directory_uri(). '/assets/contestants/css/custom.css', array(),$the_theme->get( 'Version' ));
     }
-    //News
-	if(is_post_type_archive('news') || is_singular('news') || is_tax('news_cat')) {
-		wp_enqueue_script( 'news-js', get_stylesheet_directory_uri() . '/assets/news/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-		wp_enqueue_style( 'news-style', get_stylesheet_directory_uri(). '/assets/news/css/custom.css', array(),$the_theme->get( 'Version' ));
-    }
+    
     //Results
 	if(is_post_type_archive('results') || is_singular('results') || is_tax('results_cat')) {
 		wp_enqueue_script( 'results-js', get_stylesheet_directory_uri() . '/assets/results/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );

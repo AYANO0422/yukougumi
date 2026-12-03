@@ -811,7 +811,7 @@ main#main {
   position: relative;
   height: 250px;
   @include md {
-    height: 420px;
+    height: 350px;
     background-attachment: fixed;
     background-repeat: no-repeat;
     position: relative;
@@ -924,15 +924,16 @@ main#main {
     align-items: center;
     position: relative;
     z-index: 1;
-    background-color: $black;
+    background-color: $green;
     height: 60px;
-    border: 1px solid $gold;
-    color: $gold;
+    border: 1px solid $green;
+    color: $white;
     border-radius: 50px;
-    font-family: "Noto Serif JP", serif;
-    font-optical-sizing: auto;
-    font-weight: 700;
+    font-family: "ab-kokoro-no3", sans-serif;
+    font-weight: 400;
     font-style: normal;
+    letter-spacing: 0.08em;
+
     @include md {
       height: 74px;
     }
@@ -941,7 +942,7 @@ main#main {
       position: absolute;
       top: 50%;
       left: auto;
-      right: 20px;
+      right: 30px;
       transform: translate(0%, -50%);
       z-index: 1;
     }
@@ -1474,7 +1475,7 @@ main#main {
       .footerCompany {
         &__logo {
           img {
-            width: 230px;
+            width: 300px;
           }
         }
       }

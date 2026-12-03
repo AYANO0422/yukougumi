@@ -1,0 +1,216 @@
+/*=============================================
+=            COMMON            =
+=============================================*/
+h1,
+h2 {
+  color: #ffffff;
+}
+
+p {
+  color: #ffffff;
+  font-size: clamp(1.4rem, 3.5vw, 1.6rem);
+}
+@media only screen and (min-width: 768px) {
+  p {
+    font-size: 1.6rem;
+  }
+}
+
+/*=====  End of COMMON  ======*/
+/*=============================================
+=            HEROHEAD            =
+=============================================*/
+#herohead {
+  background-image: url(../img/faq_back.jpg);
+}
+#herohead .overlayer .head_titarea {
+  position: absolute;
+  display: inline-block;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3.5rem;
+  right: 0;
+  margin: auto;
+  width: 90%;
+  text-align: center;
+  line-height: 1.2em;
+}
+#herohead .overlayer .head_titarea .pageTitle {
+  font-size: 3.6rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0;
+  line-height: 1.3;
+  color: #a97a21;
+  font-family: "Orbitron", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+@media only screen and (min-width: 768px) {
+  #herohead .overlayer .head_titarea .pageTitle {
+    font-size: 4.8rem;
+  }
+}
+#herohead .overlayer .head_titarea .pageJPTitle {
+  color: #a97a21;
+  font-size: 1.8rem;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+
+/*=====  End of HEROHEAD  ======*/
+/*=============================================
+=            FAQ            =
+=============================================*/
+#faq {
+  width: 90%;
+  height: auto;
+  margin: 0 auto;
+  padding: 10% 0;
+}
+@media only screen and (min-width: 768px) {
+  #faq {
+    padding: 8% 0;
+    width: 800px;
+  }
+}
+#faq .accordion_area {
+  margin-bottom: 3%;
+}
+#faq .accordion_area .accordion_one .ac_header {
+  background-color: #ffffff;
+  padding: 2.5rem 6rem 2.5rem 2rem;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+#faq .accordion_area .accordion_one .ac_header:not(.open):hover {
+  background-color: #f1f8ff;
+}
+#faq .accordion_area .accordion_one .ac_header .i_box {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+}
+#faq .accordion_area .accordion_one .ac_header .i_box:before, #faq .accordion_area .accordion_one .ac_header .i_box:after {
+  position: absolute;
+  content: "";
+  margin: auto;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+#faq .accordion_area .accordion_one .ac_header .i_box:before {
+  border-top: 5px solid #333;
+  width: 30px;
+  height: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+}
+#faq .accordion_area .accordion_one .ac_header .i_box:after {
+  border-left: 5px solid #333;
+  width: 0;
+  height: 30px;
+  top: 0;
+  bottom: 0;
+  right: 12px;
+  transition: 0.3s;
+}
+#faq .accordion_area .accordion_one .ac_header.open .i_box:after {
+  height: 0;
+}
+#faq .accordion_area .accordion_one:nth-child(odd) .ac_header {
+  background-color: #fff;
+}
+#faq .accordion_area .accordion_one:nth-child(odd) .ac_header:not(.open):hover {
+  opacity: 0.8;
+}
+#faq .accordion_area .accordion_one .ac_inner {
+  display: none;
+  padding: 2.5rem 2rem 2.5rem 2rem;
+  border-left: 1px solid #eee;
+  border-right: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  box-sizing: border-box;
+  background: #f5f5f5;
+}
+#faq .accordion_area p {
+  margin-left: 10px;
+  margin-bottom: 0;
+  color: #000;
+  font-size: 1.6rem;
+}
+@media only screen and (min-width: 768px) {
+  #faq .accordion_area p {
+    font-size: 1.8rem;
+  }
+}
+#faq .p-faq__headinner {
+  display: block;
+  padding-left: 50px;
+  position: relative;
+  line-height: 1.5;
+}
+#faq .p-faq__headinner::before {
+  position: absolute;
+  left: 0;
+  content: "Q.";
+  color: #a97a21;
+  font-size: 2.8rem;
+  line-height: 0.7em;
+  font-family: "Roboto", sans-serif;
+  font-family: "Orbitron", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+#faq .p-faq__headinner p.p-faq__q-txt {
+  color: #000;
+  font-size: 1.6rem;
+  white-space: pre-wrap;
+}
+@media only screen and (min-width: 768px) {
+  #faq .p-faq__headinner p.p-faq__q-txt {
+    font-size: 1.8rem;
+  }
+}
+#faq .p-faq__bodyinner {
+  display: block;
+  padding-left: 50px;
+  position: relative;
+  line-height: 1.5;
+}
+#faq .p-faq__bodyinner::before {
+  position: absolute;
+  left: 0;
+  content: "A.";
+  color: #b73a5a;
+  font-size: 2.8rem;
+  line-height: 0.7em;
+  font-family: "Roboto", sans-serif;
+  font-family: "Orbitron", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+#faq h3 {
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin-top: 5%;
+  margin-bottom: 5%;
+}
+#faq h4 {
+  color: #ffffff;
+  line-height: 1.5em;
+  font-size: 1.8rem;
+}
+#faq p a {
+  color: #fff;
+}
+
+/*=====  End of FAQ  ======*//*# sourceMappingURL=custom.css.map */

@@ -45,7 +45,7 @@ $obj = get_post_type_object($post_type);
 						<div class="columnContentWrapper">
 						<div class="titleInfoWrapper">
 									<div class="date"><?php the_time('Y.m.d');?></div>
-									<h1 class="title mincho"><?php the_title(); ?></h1><!-- /.title -->
+									<h1 class="title"><?php the_title(); ?></h1><!-- /.title -->
 								</div><!-- /.titleInfoWrapper -->
 						</div><!-- /.columnContentWrapper -->
 					</div><!-- /.col-12 -->
@@ -77,17 +77,16 @@ $obj = get_post_type_object($post_type);
 					</div><!-- /.row -->
 				</div><!-- /.container -->
 			</div><!-- /.whiteMatt -->
-				
-			</section><!-- /#column -->
+
 
 			<div class="container">
           <div class="row justify-content-center align-items-center">
             <div class="col-12">
               <div class="moreBtnWrapper mt-5 mx-auto">
                 <a href="javascript:history.back();" class="moreBtn">
-                  <div class="inner serif">BACK</div><!-- /.inner -->
+                  <div class="inner">BACK</div><!-- /.inner -->
                   <svg width="36.266" height="9.478" viewBox="0 0 36.266 9.478">
-                    <path d="M2521.6,2802.04h34.846l-10.69-8.588" transform="translate(-2521.603 -2793.062)" fill="none" stroke="#111" stroke-width="1" />
+                    <path d="M2521.6,2802.04h34.846l-10.69-8.588" transform="translate(-2521.603 -2793.062)" fill="none" stroke="#fff" stroke-width="2" />
                   </svg>
                 </a><!-- /.moreBtn -->
                 <div class="matt"></div><!-- /.matt -->
@@ -95,6 +94,10 @@ $obj = get_post_type_object($post_type);
             </div><!-- /.col-12 -->
           </div><!-- /.row -->
         </div><!-- /.container -->
+				
+			</section><!-- /#column -->
+
+			
 
 
 		</main>
@@ -102,4 +105,4 @@ $obj = get_post_type_object($post_type);
 </div><!-- #single-wrapper -->
 
 <?php
-get_footer();
+get_template_part('footer2');

@@ -7,15 +7,15 @@
 function my_custom_init() {
 
     //------------------------------------------------
-    // ニュース (News)
+    // お知らせ (News)
     //------------------------------------------------
     register_post_type(
         'news',
         array(
             'labels' => array(
-                'name' => 'ニュース',
-                'singular_name' => 'ニュース',
-                'all_items' => 'ニュース一覧',
+                'name' => 'お知らせ',
+                'singular_name' => 'お知らせ',
+                'all_items' => 'お知らせ一覧',
                 'add_new' => '新規追加',
                 'add_new_item' => '新規追加',
                 'edit' => '編集',
@@ -28,7 +28,7 @@ function my_custom_init() {
                 'parent_item_colon' => ''
             ),
 
-            'description' => 'ニュース',
+            'description' => 'お知らせ',
             'en_title' => 'News',
             'public' => true,
             'publicly_queryable' => true,
@@ -186,13 +186,16 @@ register_taxonomy(
             'new_item_name' => '新規カテゴリ'
         ),
 
+        'public' => true,
+        'publicly_queryable' => true,
         'show_admin_column' => true,
         'show_ui' => true,
         'query_var' => true,
         'show_in_rest' => true,
 
         'rewrite' => array(
-            'slug' => 'category'
+            'slug' => 'news_cat',
+            'with_front' => false
         )
     )
 );

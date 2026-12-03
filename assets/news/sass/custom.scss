@@ -1,5 +1,6 @@
-@charset "utf-8";
 @use "../../common/sass/_module" as *;
+
+
 
 /*=============================================
 =            ARCHIVE            =
@@ -130,7 +131,308 @@
       }
     }
   }
+
+
+
+
+
+
+
+
+
+  #news {
+    padding: 80px 0 120px;
+    background-color: $white;
+  
+    .newsContainer {
+      max-width: 900px;
+    }
+  
+    // CATEGORY NAV
+    .newsCategory {
+      margin-bottom: 45px;
+  
+      &__list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        justify-content: center;
+  
+        li {
+          a {
+            display: block;
+            padding: 3px 15px;
+            border-radius: 3px;
+            color: $green;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all .3s ease;
+            font-family: "ab-kokoro-no3", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            letter-spacing: 0.08em;
+            background-color: $lGray;
+  
+            &:hover {
+              background-color: $green;
+              border-color: $green;
+              color: $white;
+            }
+          }
+  
+          &.is-active {
+            a {
+              background-color: $green;
+              border-color:$green;
+              color: $white;
+            }
+          }
+        }
+      }
+    }
+  
+  
+    // NEWS LIST
+    .newsList {
+      border-top: 1px solid #dce5df;
+    }
+  
+    .newsItem {
+      margin: 0;
+      border-bottom: 1px solid #dce5df;
+  
+      &__link {
+        display: block;
+        padding: 22px 10px;
+        color: $txt_black;
+        text-decoration: none;
+        transition: background-color .3s ease;
+  
+        &:hover {
+          background-color: #f6faf7;
+  
+          .newsItem__arrow {
+            transform: translateX(5px);
+            border-color: $green;
+  
+            &::after {
+              border-color: $green;
+            }
+          }
+  
+          .newsItem__title {
+            color: $green;
+          }
+        }
+      }
+  
+      // DATE & CATEGORY
+      &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+  
+      &__date {
+        color:$blue;
+        font-size:1.2rem;
+        letter-spacing: .08em;
+        font-family: "ab-kokoro-no3", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+  
+      &__category {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+  
+        li {
+          padding: 3px 10px;
+          background-color: $lGray;
+          border-radius: 3px;
+          color: $green;
+          font-size: 0.8rem;
+          line-height: 1.5;
+          font-family: "ab-kokoro-no3", sans-serif;
+          font-weight: 400;
+          font-style: normal;
+          letter-spacing: 0.05em;
+        }
+      }
+  
+      // TITLE
+      &__body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+  
+      &__title {
+        margin: 0;
+        color: $txt_black;
+        font-size: 1.5rem;
+        line-height: 1.8;
+        transition: color .3s ease;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+  
+      // ARROW
+      &__arrow {
+        position: relative;
+        display: block;
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        border: 2px solid $lgreen;
+        border-radius: 50%;
+        transition: all .3s ease;
+  
+        &::after {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 7px;
+          height: 7px;
+          border-top: 2px solid $green;
+          border-right: 2px solid $green;
+          content: "";
+          transform: translate(-65%, -50%) rotate(45deg);
+          transition: border-color .3s ease;
+        }
+      }
+    }
+  
+  
+    // EMPTY
+    .newsEmpty {
+      padding: 80px 20px;
+      text-align: center;
+      color: #777;
+      font-size: 1.5rem;
+    }
+  
+  
+    // PAGINATION
+    .newsPagination {
+      margin-top: 60px;
+  
+      .pagination {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+      }
+  
+      .page-item {
+        .page-link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 38px;
+          height: 38px;
+          padding: 0 12px;
+          border: 1px solid #dce5df;
+          border-radius: 50%;
+          background-color: #fff;
+          color: #555;
+          font-size: 1.5rem;
+          text-decoration: none;
+          transition: all .3s ease;
+  
+          &:hover {
+            background-color: $green;
+            border-color: $green;
+            color: #fff;
+          }
+        }
+  
+        &.active .page-link {
+          background-color: $green;
+          border-color: $green;
+          color: #fff;
+        }
+  
+        &.disabled .page-link {
+          opacity: .4;
+        }
+      }
+    }
+  
+  
+    // TABLET
+    @include md {
+      padding: 100px 0 140px;
+  
+      .newsCategory {
+        margin-bottom: 55px;
+      }
+  
+      .newsItem {
+        &__link {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 30px;
+          padding: 25px 20px;
+        }
+  
+        &__meta {
+          flex: 0 0 210px;
+          margin-bottom: 0;
+        }
+  
+        &__body {
+          flex: 1;
+        }
+  
+        &__title {
+          font-size: 1.5rem;
+        }
+      }
+    }
+  
+  
+    // PC
+    @include lg {
+      .newsItem {
+        &__link {
+          padding: 28px 25px;
+        }
+  
+        &__meta {
+          flex-basis: 230px;
+          gap: 15px;
+        }
+  
+        &__title {
+          font-size: 1.5rem;
+        }
+      }
+    }
+  }
 }
+
+
+
+
+
+
+
 
 /*=====  End of ARCHIVE  ======*/
 
@@ -138,33 +440,30 @@
 =            SINGLE            =
 =============================================*/
 #single-wrapper {
-  padding-bottom: 10%;
   /*=============================================
   =            COLUMN            =
   =============================================*/
   #column {
     position: relative;
     z-index: 1;
-    padding-top: 50px;
+    padding: 5% 0 8%;
+    background-color: $lgreen;
     @include md {
-      padding-top: 100px;
     }
     .titleInfoWrapper {
       margin-bottom: 30px;
       @include md {
-        margin-bottom: 60px;
       }
       .date {
         font-size: 1.2rem;
         font-weight: bold;
         position: relative;
-        letter-spacing: 0.15em;
+        letter-spacing: 0.08em;
         line-height: 1.3;
-        font-family: "Orbitron", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 700;
+        font-family: "ab-kokoro-no3", sans-serif;
+        font-weight: 400;
         font-style: normal;
-        color: $white;
+        color: $green;
         @include md {
           font-size: 1.6rem;
         }
@@ -173,12 +472,14 @@
         display: block;
         position: relative;
         font-size: 2.4rem;
-        font-weight: 600;
-        color: $white;
+        font-family: "tot-shizukamin-stdn", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        color: $txt_black;
         letter-spacing: 0.1em;
         line-height: 1.5;
         @include md {
-          font-size: 3.4rem;
+          font-size: 3rem;
           line-height: 1.75;
         }
       }
@@ -206,22 +507,22 @@
       padding-bottom: 8%;
       border-radius: 20px;
       @include md {
-        padding-bottom: 80px;
-        padding-top: 80px;
-        max-width: 1000px;
+        max-width: 870px;
+        padding: 3% 0;
       }
     }
   }
   .postContent {
-    color: $dGray;
+    color: $txt_black;
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
-      font-family: "Noto Serif JP", serif;
-      font-weight: 600;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
     }
     h2 {
       font-size: 2.4rem;
@@ -252,9 +553,13 @@
       }
     }
     a {
-      color: $gold;
+      color: $green;
       font-weight: bold;
       word-break: break-all;
+      :hover{
+        opacity: 0.7;
+        transition: 0.2s ease-in-out;
+      }
     }
   }
   /*=====  End of COLUMN  ======*/
@@ -266,13 +571,16 @@
 =============================================*/
 h1,
 h2 {
-  color: $white;
+  color: $txt_black;
 }
 p {
-  color: $black;
+  color: $txt_black;
   font-size: clamp(1.4rem, 3.5vw, 1.6rem);
+  font-family: "tot-shizukamin-stdn", sans-serif;
+font-weight: 400;
+font-style: normal;
   @include md {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 }
 
@@ -286,3 +594,4 @@ p {
 }
 
 /*=====  End of HEROHEAD  ======*/
+
