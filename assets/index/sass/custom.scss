@@ -619,7 +619,6 @@ body.modal-open {
     @include md {
     }
     li {
-      width: 47%;
     }
     .newsImgWrapper {
       a {
@@ -636,10 +635,12 @@ body.modal-open {
     }
     .dscWrapper {
       padding-right: 0px;
+      width: 100%;
       @include md {
         padding-right: 20px;
         display: flex;
         flex-direction: row;
+        align-items: center;
       }
       a {
         &:hover {
@@ -649,13 +650,14 @@ body.modal-open {
       }
     }
     .date {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       position: relative;
       letter-spacing: 0.05em;
       font-family: "ab-kokoro-no3", sans-serif;
       font-weight: 400;
       font-style: normal;
-      margin-right: 20px;
+      margin-right: 10px;
+      color: $txt_black;
 
       @include md {
         font-size: 1.2rem;
@@ -665,15 +667,15 @@ body.modal-open {
       display: block;
       padding-right: 0;
       position: relative;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       line-height: 1.5em;
-      font-family: "Noto Sans JP", 游ゴシック体, "Yu Gothic", YuGothic,
-        Helvetica, Arial, "ヒラギノ角ゴシック Pro", "Hiragino Kaku Gothic Pro",
-        メイリオ, Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-      color: #3e3e3e;
-      letter-spacing: 0.1em;
+      font-family: "tot-shizukamin-stdn", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      color: $txt_black;
+      letter-spacing: 0.08em;
       @include md {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
       }
       // 下線
       &::after {
@@ -708,29 +710,34 @@ body.modal-open {
     flex-wrap: nowrap;
     flex-direction: row;
     width: fit-content;
-    margin-top: 10px;
+    margin-right: 20px;
+    li{
+      display: flex;
+    }
     @include md {
-      margin-top: 20px;
+    }
+    li{
+
     }
 
     a {
       width: fit-content;
-      color: #3e3e3e;
-      background-color: $gold;
+      color: $green;
+      background-color: $lGray;
       text-align: center;
       padding: 3px 10px;
-      border-radius: 50px;
-      font-family: "Orbitron", sans-serif;
-      font-optical-sizing: auto;
-      font-weight: 700;
+      border-radius: 3px;
+      font-family: "ab-kokoro-no3", sans-serif;
+      font-weight: 400;
       font-style: normal;
       font-size: 0.8rem;
+      letter-spacing: 0.08em;
       &:hover {
         opacity: 0.7;
         transition: 0.2s ease-in-out;
       }
       @include md {
-        font-size: 1.1rem;
+        font-size: 0.8rem;
       }
     }
   }

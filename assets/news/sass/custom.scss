@@ -240,7 +240,7 @@
       }
   
       &__date {
-        color:$blue;
+        color:$txt_black;
         font-size:1.2rem;
         letter-spacing: .08em;
         font-family: "ab-kokoro-no3", sans-serif;
@@ -415,7 +415,7 @@
         }
   
         &__meta {
-          flex-basis: 230px;
+          flex-basis: 200px;
           gap: 15px;
         }
   

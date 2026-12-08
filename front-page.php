@@ -86,7 +86,6 @@ $version = "?ver=".$the_theme->get( 'Version' );
                   <ul class="newsBox">
                     <li class="dscWrapper">
                       <div class="date"><?php the_time('Y.m.d');?></div>
-                      <a href="<?php the_permalink(); ?>" class="title"><?php the_title(); ?></a><!-- /.title -->
                       <?php
                         $terms = get_the_terms($post->ID, 'news_cat');
                         if ( $terms ) {
@@ -97,7 +96,9 @@ $version = "?ver=".$the_theme->get( 'Version' );
                           }
                           echo '</ul>';
                         }
-                      ?> 
+                      ?>
+                      <a href="<?php the_permalink(); ?>" class="title"><?php the_title(); ?></a><!-- /.title -->
+                       
                     </li><!-- /.dscWrapper -->
                   </ul><!-- /.newsBox -->
                 </div><!-- /.col-12 newsCol -->

@@ -1,9 +1,10 @@
-{"liveSassCompile.settings.formats": [
-  {
-    "format": "compressed",
-    "extensionName": ".css",
-    "savePath": "~/../css"
-  }
-],
-"liveSassCompile.settings.generateMap": true
+{
+  "liveSassCompile.settings.formats": [
+    {
+      "format": "expanded",
+      "extensionName": ".css",
+      "savePath": "~/../css"
+    }
+  ],
+  "liveSassCompile.settings.generateMap": true
 }

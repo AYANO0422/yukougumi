@@ -216,8 +216,12 @@ function custom_addon_css_js() {
 	wp_enqueue_script( 'custom-js', get_stylesheet_directory_uri() . '/assets/common/js/main.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
     wp_enqueue_style( 'custom-style2', get_stylesheet_directory_uri(). '/assets/common/css/fenrir.css', array(),$the_theme->get( 'Version' ));
 	
-	//INDEX
+	// INDEX
 if ( is_front_page() || is_page('top') ) {
+
+    $index_css_path = get_stylesheet_directory() . '/assets/index/css/custom.css';
+    $index_js_path = get_stylesheet_directory() . '/assets/index/functions.js';
+
     // Swiper CSS
     wp_enqueue_style(
         'swiper-style',
@@ -225,6 +229,7 @@ if ( is_front_page() || is_page('top') ) {
         array(),
         null
     );
+
     // Swiper JS
     wp_enqueue_script(
         'swiper-js',
@@ -233,20 +238,26 @@ if ( is_front_page() || is_page('top') ) {
         null,
         true
     );
-    // Index JS
-    wp_enqueue_script(
-        'index-js',
-        get_stylesheet_directory_uri() . '/assets/index/functions.js',
-        array('swiper-js'),
-        $the_theme->get('Version'),
-        true
-    );
+
     // Index CSS
     wp_enqueue_style(
         'index-style',
         get_stylesheet_directory_uri() . '/assets/index/css/custom.css',
         array('swiper-style'),
-        $the_theme->get('Version')
+        file_exists($index_css_path)
+            ? filemtime($index_css_path)
+            : $the_theme->get('Version')
+    );
+
+    // Index JS
+    wp_enqueue_script(
+        'index-js',
+        get_stylesheet_directory_uri() . '/assets/index/functions.js',
+        array('swiper-js'),
+        file_exists($index_js_path)
+            ? filemtime($index_js_path)
+            : $the_theme->get('Version'),
+        true
     );
 }
 
