@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .sectionTitle {
   text-align: center;
   margin-bottom: 3rem;
@@ -56,6 +57,217 @@ h4 {
 }
 
 /*=====  End of HEROHEAD  ======*/
+/*=============================================
+=            COMPANY LIST                     =
+=============================================*/
+#companyList {
+  padding: 40px 0 60px;
+}
+
+#companyList .container {
+  max-width: 1200px;
+}
+
+#companyList .companyList_row {
+  row-gap: 30px;
+  margin-left: -7px;
+  margin-right: -7px;
+}
+
+#companyList .companyList_col {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+#companyList .companyCard {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 画像エリア */
+#companyList .companyCard_img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+#companyList .companyCard_img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* 暗転フィルター */
+#companyList .companyCard_img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: background-color 0.4s ease;
+  pointer-events: none;
+}
+
+/* 画像上のタイトル */
+#companyList .companyCard_title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  color: #ffffff;
+}
+
+#companyList .companyCard_title h2 {
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  margin: 0;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+/* 右下の矢印 */
+#companyList .companyCard_arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: block;
+  width: 20px;
+  height: 10px;
+  transition: transform 0.4s ease;
+}
+
+#companyList .companyCard_arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #ffffff;
+}
+
+#companyList .companyCard_arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid #ffffff;
+  border-right: 1px solid #ffffff;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* 写真下の説明文 */
+#companyList .companyCard_description {
+  padding: 10px 0 0;
+}
+
+#companyList .companyCard_description p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: #3e3e3e;
+  margin: 0;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ホバーアニメーション */
+#companyList .companyCard:hover,
+#companyList .companyCard:focus-visible {
+  color: inherit;
+  text-decoration: none;
+}
+
+#companyList .companyCard:hover .companyCard_img img,
+#companyList .companyCard:focus-visible .companyCard_img img {
+  transform: scale(1.08);
+}
+
+#companyList .companyCard:hover .companyCard_img::after,
+#companyList .companyCard:focus-visible .companyCard_img::after {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+#companyList .companyCard:hover .companyCard_arrow,
+#companyList .companyCard:focus-visible .companyCard_arrow {
+  transform: translateX(6px);
+}
+
+/*=============================================
+=            TABLET                           =
+=============================================*/
+@media (min-width: 768px) {
+  #companyList {
+    padding: 80px 0 100px;
+  }
+  #companyList .companyList_row {
+    row-gap: 50px;
+    margin-left: -15px;
+    margin-right: -15px;
+  }
+  #companyList .companyList_col {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  #companyList .companyCard_title {
+    padding: 20px;
+  }
+  #companyList .companyCard_title h2 {
+    font-size: 2.2rem;
+  }
+  #companyList .companyCard_arrow {
+    right: 20px;
+    bottom: 20px;
+    width: 30px;
+    height: 12px;
+  }
+  #companyList .companyCard_arrow::after {
+    width: 8px;
+    height: 8px;
+  }
+  #companyList .companyCard_description {
+    padding: 20px 0 0;
+  }
+  #companyList .companyCard_description p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+  }
+}
+/*=============================================
+=            PC                               =
+=============================================*/
+@media (min-width: 992px) {
+  #companyList {
+    padding: 80px 0 120px;
+  }
+  #companyList .companyList_row {
+    row-gap: 60px;
+  }
+  #companyList .companyCard_title h2 {
+    font-size: 1.8rem;
+  }
+  #companyList .companyCard_arrow {
+    right: 25px;
+    bottom: 25px;
+    width: 35px;
+  }
+}
+/*=====  End of COMPANY LIST  ======*/
 #company {
   background: linear-gradient(135deg, #fbfefe, #e6f7f4, #f3faf7, #e6f3f0);
   background-size: 300% 300%;

@@ -36,7 +36,7 @@ $version = "?ver=".$the_theme->get( 'Version' );
 
 
 
-<main id="company">
+<div id="company">
     <section id="breadcrumb">
 	  <div class="container">
 	    <div class="row justify-content-center">
@@ -150,7 +150,8 @@ $version = "?ver=".$the_theme->get( 'Version' );
 			
 
 
-	</main><!-- /#vision -->
+	</div><!-- /#company -->
+    </main><!-- /#main -->
   </div><!-- #content -->
 </div><!-- #page-wrapper -->
 

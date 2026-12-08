@@ -120,3 +120,9 @@ function yukougumi_news_archive_query( $query ) {
 
 }
 add_action( 'pre_get_posts', 'yukougumi_news_archive_query' );
+
+
+// 固定ページで抜粋を使用する
+add_action( 'init', function() {
+    add_post_type_support( 'page', 'excerpt' );
+});
