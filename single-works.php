@@ -1,93 +1,298 @@
 <?php
 /**
- * The template for displaying all single posts
+ * Works single template
  *
  * @package Understrap
  */
 
-// Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-$container = get_theme_mod( 'understrap_container_type' );
-$post_type = get_post_type($post);
-$obj = get_post_type_object($post_type);
+
+$the_theme = wp_get_theme();
+$version = "?ver=" . $the_theme->get( 'Version' );
 ?>
 
-<div id="single-wrapper">
-	<div class="" id="content" tabindex="-1">
-		<main class="site-main" id="main">
-		<section id="herohead">
-			  <div class="overlayer">
-			  	<div class="head_titarea">
-			      <div class="pageJPTitle">施工実績</div><!-- /.pageJPTitle --> 
-			      <h1 class="pageTitle">WORKS</h1><!-- /.pageTitle -->
-			    </div><!-- /.head_titarea -->
-			</section><!-- /#herohead -->
+<div id="page-wrapper">
+  <div id="content" tabindex="-1">
+    <main class="site-main" id="main">
+
+      <section id="herohead">
+        <div class="overlayer">
+          <div class="head_titarea">
+            <div class="pageJPTitle">施工実績</div>
+            <h1 class="pageTitle">WORKS</h1>
+          </div>
+        </div>
+      </section><!-- /#herohead -->
 
 
-			<?php 
-			if (has_post_thumbnail()):
-				$thumb_src = wp_get_attachment_image_src(get_post_thumbnail_id(get_the_ID()), 'large');
-			else:
-				$thumb_src[0] = get_stylesheet_directory_uri().'/assets/common/img/nothumbSQ.jpg';
-			endif;
+      <div id="works">
 
-			$postTerms = get_the_terms($post->ID,'news_cat');
-
-			?>
-
-			<section id="column">
-
-			<div class="container gx-5">
-				<div class="row justify-content-center align-items-center">
-					<div class="col-12">
-						<div class="columnContentWrapper">
-						<div class="titleInfoWrapper">
-									<div class="date"><?php the_time('Y.m.d');?></div>
-									<h1 class="title mincho"><?php the_title(); ?></h1><!-- /.title -->
-								</div><!-- /.titleInfoWrapper -->
-						</div><!-- /.columnContentWrapper -->
-					</div><!-- /.col-12 -->
-				</div><!-- /.row -->
-			</div><!-- /.container -->
+        <section id="breadcrumb">
+          <div class="container">
+            <div class="row justify-content-center">
+              <?php include_once(get_stylesheet_directory() . '/global-templates/breadcrumb.php'); ?>
+            </div><!-- /.row -->
+          </div><!-- /.container -->
+        </section><!-- /#breadcrumb -->
 
 
-			<div class="whiteMatt">
-		
-			<div class="container gx-5">
-					<div class="row justify-content-center align-items-center">
-						<div class="col-12">
-						<div class="kvWrapper">
-							<img src="<?php echo $thumb_src[0];?>" alt="<?php echo get_the_title(); ?>">
-						</div><!-- /.kvWrapper -->
-						</div><!-- /.col-12 -->
-					</div><!-- /.row -->
-				</div><!-- /.container -->
-				
-			<div class="container gx-5">
-					<div class="row justify-content-center align-items-center">
-						<div class="col-12">
-						<div class="columnContentWrapper">
-							<div class="postContent">
-								<?php the_content(); ?>
-							</div><!-- /.postContent -->
-							</div><!-- /.columnContentWrapper -->
-						</div><!-- /.col-12 -->
-					</div><!-- /.row -->
-				</div><!-- /.container -->
-			</div><!-- /.whiteMatt -->
-				
-			</section><!-- /#column -->
+        <?php while ( have_posts() ) : the_post(); ?>
 
-			<div class="container">
+          <?php
+          $post_id = get_the_ID();
+
+          // SCF カスタムフィールド
+          $area = get_post_meta($post_id, 'area', true);
+          $schedule = get_post_meta($post_id, 'schedule', true);
+          $client = get_post_meta($post_id, 'client', true);
+
+          // SCF ギャラリーフィールド
+          $gallery = function_exists('get_field')
+              ? get_field('image', $post_id)
+              : get_post_meta($post_id, 'image', true);
+
+          // 画像情報を格納
+          $works_images = array();
+
+          if (is_array($gallery)) {
+
+              foreach ($gallery as $image) {
+
+                  $image_url = '';
+                  $thumb_url = '';
+                  $image_alt = '';
+
+                  // 画像配列の場合
+                  if (is_array($image)) {
+
+                      $image_url = $image['url'] ?? '';
+                      $thumb_url = $image['sizes']['medium'] ?? $image_url;
+                      $image_alt = $image['alt'] ?? '';
+
+                  // 画像IDの場合
+                  } elseif (is_numeric($image)) {
+
+                      $image_url = wp_get_attachment_image_url(
+                          (int) $image,
+                          'large'
+                      );
+
+                      $thumb_url = wp_get_attachment_image_url(
+                          (int) $image,
+                          'medium'
+                      );
+
+                      $image_alt = get_post_meta(
+                          (int) $image,
+                          '_wp_attachment_image_alt',
+                          true
+                      );
+
+                  // 画像URLの場合
+                  } elseif (is_string($image)) {
+
+                      $image_url = $image;
+                      $thumb_url = $image;
+
+                  }
+
+                  if ($image_url) {
+
+                      $works_images[] = array(
+                          'url'   => $image_url,
+                          'thumb' => $thumb_url ?: $image_url,
+                          'alt'   => $image_alt ?: get_the_title()
+                      );
+
+                  }
+
+              }
+
+          }
+
+          // ギャラリーが未登録の場合はアイキャッチ画像
+          if (empty($works_images) && has_post_thumbnail()) {
+
+              $works_images[] = array(
+                  'url' => get_the_post_thumbnail_url(
+                      $post_id,
+                      'large'
+                  ),
+                  'thumb' => get_the_post_thumbnail_url(
+                      $post_id,
+                      'medium'
+                  ),
+                  'alt' => get_the_title()
+              );
+
+          }
+
+          // 登録画像の枚数
+          $image_count = count($works_images);
+
+          // 施工実績情報
+          $works_info = array(
+              '地域'   => $area,
+              '工期'   => $schedule,
+              '発注者' => $client,
+          );
+
+          // 未入力の項目を除外
+          $works_info = array_filter(
+              $works_info,
+              function($value) {
+                  return is_scalar($value)
+                      && trim((string) $value) !== '';
+              }
+          );
+          ?>
+
+
+          <section id="worksDetail">
+            <div class="container">
+
+              <article class="worksDetail_inner">
+
+                <!-- 施工実績タイトル -->
+                <div class="worksDetail_header">
+
+                  <h2 class="worksDetail_title">
+                    <?php echo esc_html(get_the_title()); ?>
+                  </h2>
+
+
+                  <!-- 地域・工期・発注者 -->
+                  <?php if (!empty($works_info)) : ?>
+
+                    <dl class="worksDetail_info">
+
+                      <?php foreach ($works_info as $label => $value) : ?>
+
+                        <div class="worksDetail_infoRow">
+
+                          <dt>
+                            <?php echo esc_html($label); ?>
+                          </dt>
+
+                          <dd>
+                            <?php echo esc_html($value); ?>
+                          </dd>
+
+                        </div>
+
+                      <?php endforeach; ?>
+
+                    </dl>
+
+                  <?php endif; ?>
+
+                </div><!-- /.worksDetail_header -->
+
+
+                <!-- 施工写真 -->
+                <?php if ($image_count > 0) : ?>
+
+                  <div class="worksDetail_gallery">
+
+                    <!-- メインスライダー -->
+                    <div class="swiper worksMainSwiper">
+
+                      <div class="swiper-wrapper">
+
+                        <?php foreach ($works_images as $image) : ?>
+
+                          <div class="swiper-slide">
+
+                            <img
+                              src="<?php echo esc_url($image['url']); ?>"
+                              alt="<?php echo esc_attr($image['alt']); ?>"
+                            >
+
+                          </div>
+
+                        <?php endforeach; ?>
+
+                      </div><!-- /.swiper-wrapper -->
+
+                    </div><!-- /.worksMainSwiper -->
+
+
+                    <!-- 写真が2枚以上の場合のみ表示 -->
+                    <?php if ($image_count > 1) : ?>
+
+                      <!-- スライド操作ボタン -->
+                      <div class="worksSlide_controls">
+
+                        <button
+                          type="button"
+                          class="worksSlide_prev"
+                          aria-label="前の写真"
+                        ></button>
+
+                        <div class="worksSlide_pagination"></div>
+
+                        <button
+                          type="button"
+                          class="worksSlide_next"
+                          aria-label="次の写真"
+                        ></button>
+
+                      </div><!-- /.worksSlide_controls -->
+
+
+                      <!-- サムネイルスライダー -->
+                      <div class="swiper worksThumbSwiper">
+
+                        <div class="swiper-wrapper">
+
+                          <?php foreach ($works_images as $image) : ?>
+
+                            <div class="swiper-slide">
+
+                              <img
+                                src="<?php echo esc_url($image['thumb']); ?>"
+                                alt="<?php echo esc_attr($image['alt']); ?>"
+                                loading="lazy"
+                              >
+
+                            </div>
+
+                          <?php endforeach; ?>
+
+                        </div><!-- /.swiper-wrapper -->
+
+                      </div><!-- /.worksThumbSwiper -->
+
+                    <?php endif; ?>
+
+                  </div><!-- /.worksDetail_gallery -->
+
+                <?php endif; ?>
+
+
+                <!-- 本文が入力されている場合のみ表示 -->
+                <?php if (trim(get_the_content()) !== '') : ?>
+
+                  <div class="worksDetail_content">
+
+                    <?php the_content(); ?>
+
+                  </div><!-- /.worksDetail_content -->
+
+                <?php endif; ?>
+
+
+                <!-- 一覧へ戻る -->
+                <div class="container">
           <div class="row justify-content-center align-items-center">
             <div class="col-12">
               <div class="moreBtnWrapper mt-5 mx-auto">
                 <a href="javascript:history.back();" class="moreBtn">
-                  <div class="inner serif">BACK</div><!-- /.inner -->
+                  <div class="inner">BACK</div><!-- /.inner -->
                   <svg width="36.266" height="9.478" viewBox="0 0 36.266 9.478">
-                    <path d="M2521.6,2802.04h34.846l-10.69-8.588" transform="translate(-2521.603 -2793.062)" fill="none" stroke="#111" stroke-width="1" />
+                    <path d="M2521.6,2802.04h34.846l-10.69-8.588" transform="translate(-2521.603 -2793.062)" fill="none" stroke="#fff" stroke-width="2" />
                   </svg>
                 </a><!-- /.moreBtn -->
                 <div class="matt"></div><!-- /.matt -->
@@ -96,10 +301,17 @@ $obj = get_post_type_object($post_type);
           </div><!-- /.row -->
         </div><!-- /.container -->
 
+              </article><!-- /.worksDetail_inner -->
 
-		</main>
-	</div><!-- #content -->
-</div><!-- #single-wrapper -->
+            </div><!-- /.container -->
+          </section><!-- /#worksDetail -->
 
-<?php
-get_template_part('footer2');
+        <?php endwhile; ?>
+
+      </div><!-- /#works -->
+
+    </main><!-- /#main -->
+  </div><!-- /#content -->
+</div><!-- /#page-wrapper -->
+
+<?php get_template_part('footer2'); ?>

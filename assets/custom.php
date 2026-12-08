@@ -313,11 +313,64 @@ if (is_post_type_archive('news') || is_singular('news') || is_tax('news_cat')) {
     );
 }
 
-    //WORKS
-	if(is_post_type_archive('works') || is_singular('works') || is_tax('works_cat')) {
-		wp_enqueue_script( 'works-js', get_stylesheet_directory_uri() . '/assets/works/functions.js', array('jquery'),$the_theme->get( 'Version' ) ,true   );
-		wp_enqueue_style( 'works-style', get_stylesheet_directory_uri(). '/assets/works/css/custom.css', array(),$the_theme->get( 'Version' ));
-    }    
+    // WORKS
+if (
+    is_post_type_archive('works') ||
+    is_singular('works') ||
+    is_tax('works_cat')
+) {
+
+    $works_css = '/assets/works/css/custom.css';
+    $works_js = '/assets/works/functions.js';
+
+    // CSS
+    wp_enqueue_style(
+        'works-style',
+        get_stylesheet_directory_uri() . $works_css,
+        array(),
+        file_exists(get_stylesheet_directory() . $works_css)
+            ? filemtime(get_stylesheet_directory() . $works_css)
+            : $the_theme->get('Version')
+    );
+
+    $works_dependencies = array('jquery');
+
+    // 詳細ページのみSwiperを読み込む
+    if (is_singular('works')) {
+
+        // Swiper CSS
+        wp_enqueue_style(
+            'swiper-style',
+            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+            array(),
+            '11'
+        );
+
+        // Swiper JS
+        wp_enqueue_script(
+            'swiper-js',
+            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+            array(),
+            '11',
+            true
+        );
+
+        $works_dependencies[] = 'swiper-js';
+
+    }
+
+    // WORKS JS
+    wp_enqueue_script(
+        'works-js',
+        get_stylesheet_directory_uri() . $works_js,
+        $works_dependencies,
+        file_exists(get_stylesheet_directory() . $works_js)
+            ? filemtime(get_stylesheet_directory() . $works_js)
+            : $the_theme->get('Version'),
+        true
+    );
+
+}
 
 
     //PRIVACY POLICY
@@ -343,3 +396,5 @@ add_action( 'wp_enqueue_scripts', 'custom_addon_css_js' );
 
 
 ?>
+
+

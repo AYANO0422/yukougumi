@@ -43,7 +43,7 @@ $version = "?ver=".$the_theme->get( 'Version' );
 		  <?php include_once(get_stylesheet_directory() . '/global-templates/breadcrumb.php'); ?>
 	    </div><!-- /.row -->
 	  </div><!-- /.container -->
-  	</section><!-- /#detail -->
+  	</section><!-- /#breadcrumb -->
     <section class="visionConcept">
 	  <div class="container">
         <div class="sectionTitle">
