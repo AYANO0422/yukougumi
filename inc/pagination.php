@@ -61,8 +61,8 @@ if ( ! function_exists( 'understrap_pagination' ) ) {
 				'prev_next'          => true,
         'before_page_number' => '<div class="circle">',
         'after_page_number' => '</div>',
-				'prev_text'          => __( '<div class="arrowLeft"><svg width="28.203" height="11.084" viewBox="0 0 28.203 11.084"><g transform="translate(-879.161 -7665.504)"><path d="M2546.468,2802.039H2521.6l7.628-8.588" transform="translate(-1639.103 4873.048)" fill="none" stroke="#b73a5a" stroke-width="3"/></g></svg></div>', 'understrap' ),
-				'next_text'          => __( '<div class="arrowRight"><svg width="28.203" height="11.084" viewBox="0 0 28.203 11.084"><g transform="translate(-962.5 -7665.504)"><path d="M2521.6,2802.04h24.864l-7.628-8.588" transform="translate(-1559.103 4873.048)" fill="none" stroke="#b73a5a" stroke-width="3"/></g></svg></div>', 'understrap' ),
+				'prev_text'          => __( '<div class="arrowLeft"><svg width="28.203" height="11.084" viewBox="0 0 28.203 11.084"><g transform="translate(-879.161 -7665.504)"><path d="M2546.468,2802.039H2521.6l7.628-8.588" transform="translate(-1639.103 4873.048)" fill="none" stroke="#53aba7" stroke-width="3"/></g></svg></div>', 'understrap' ),
+				'next_text'          => __( '<div class="arrowRight"><svg width="28.203" height="11.084" viewBox="0 0 28.203 11.084"><g transform="translate(-962.5 -7665.504)"><path d="M2521.6,2802.04h24.864l-7.628-8.588" transform="translate(-1559.103 4873.048)" fill="none" stroke="#53aba7" stroke-width="3"/></g></svg></div>', 'understrap' ),
 				'screen_reader_text' => __( 'Posts navigation', 'understrap' ),
 				'type'               => 'array',
 				'current'            => max( 1, get_query_var( 'paged' ) ),
@@ -79,7 +79,7 @@ if ( ! function_exists( 'understrap_pagination' ) ) {
         <div class="col-12">
 
           <nav id="pagination" aria-label="<?php echo $args['screen_reader_text']; ?>">
-            <div class="paginationWrapper sans">
+            <div class="paginationWrapper">
               <?php foreach ( $links as $key => $link ) { ?>
               <?php echo str_replace( 'page-numbers', 'pageLink', $link ); ?>
               <?php } ?>

@@ -61,7 +61,7 @@ $version = "?ver=" . $the_theme->get( 'Version' );
                   // アイキャッチ画像がない場合
                   if ( ! $works_image ) {
                       $works_image = get_stylesheet_directory_uri()
-                          . '/img/common/noimage.jpg';
+                          . '/common/img/nothumbSQ.jpg';
                   }
 
                   // カスタムフィールド取得
@@ -93,9 +93,7 @@ $version = "?ver=" . $the_theme->get( 'Version' );
 
                         <div class="worksCard_title">
 
-                          <h2>
-                            <?php echo esc_html( $works_title ); ?>
-                          </h2>
+						<h2><?php echo wp_kses($works_title, array('br' => array())); ?></h2>
 
                           <span class="worksCard_arrow"
                                 aria-hidden="true"></span>

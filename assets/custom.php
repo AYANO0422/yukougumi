@@ -131,41 +131,40 @@ function xx_paginate_number ($format ) {
 
 
 
-/**
- * 投稿一覧の表示件数設定
- */
-function my_custom_query_vars( $query ) {
+// 投稿数の変更
+add_action('pre_get_posts', 'my_custom_query_vars');
 
-    if ( is_admin() || ! $query->is_main_query() ) {
+function my_custom_query_vars($query) {
+
+    if (is_admin() || !$query->is_main_query()) {
         return;
     }
 
-    // カスタム投稿タイプ・カテゴリー一覧
-    $archive_post_types = array(
-        'contestant',
-        'news',
-        'results',
-    );
+    // 施工実績
+    if (
+        $query->is_post_type_archive('works') ||
+        $query->is_tax('works_cat')
+    ) {
+        $query->set('posts_per_page', 12);
+    }
 
-    foreach ( $archive_post_types as $post_type ) {
+    // お知らせ
+    if (
+        $query->is_post_type_archive('news') ||
+        $query->is_tax('news_cat')
+    ) {
+        $query->set('posts_per_page', 12);
+    }
 
-        $taxonomy = $post_type . '_cat';
-
-        if (
-            $query->is_post_type_archive( $post_type ) ||
-            $query->is_tax( $taxonomy )
-        ) {
-            $query->set( 'posts_per_page', 12 );
-            $query->set( 'orderby', 'date' );
-            $query->set( 'order', 'DESC' );
-
-            break;
-        }
+    // ブログ
+    if (
+        $query->is_post_type_archive('blog') ||
+        $query->is_tax('blog_cat')
+    ) {
+        $query->set('posts_per_page', 12);
     }
 
 }
-
-add_action( 'pre_get_posts', 'my_custom_query_vars' );
 
 
 

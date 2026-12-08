@@ -844,10 +844,10 @@ main#main {
 #paginationArea #pagination .paginationWrapper .pageLink {
   font-weight: bold;
   font-size: 1.8rem;
-  border: 2px solid #b73a5a;
+  border: 2px solid #53aba7;
   border-radius: 50px;
   margin: 5px;
-  color: #b73a5a;
+  color: #53aba7;
   text-align: center;
 }
 @media only screen and (min-width: 768px) {
@@ -856,9 +856,9 @@ main#main {
   }
 }
 #paginationArea #pagination .paginationWrapper .pageLink.current {
-  background-color: #b73a5a;
+  background-color: #53aba7;
   color: #ffffff;
-  border-color: #b73a5a;
+  border-color: #53aba7;
 }
 #paginationArea #pagination .paginationWrapper .pageLink.next, #paginationArea #pagination .paginationWrapper .pageLink.prev {
   font-weight: bold;
@@ -877,6 +877,9 @@ main#main {
   display: flex;
   justify-content: center;
   align-items: center;
+  font-family: "ab-kokoro-no3", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 @media only screen and (min-width: 768px) {
   #paginationArea #pagination .paginationWrapper .pageLink .circle {
@@ -974,7 +977,7 @@ main#main {
   }
 }
 #contactSection .contactBtnWrapper:hover {
-  color: #b73a5a;
+  color: #53aba7;
   border-color: #e596aa;
 }
 #contactSection .contactBtnWrapper:hover .arrow {

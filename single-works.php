@@ -158,9 +158,9 @@ $version = "?ver=" . $the_theme->get( 'Version' );
                 <!-- 施工実績タイトル -->
                 <div class="worksDetail_header">
 
-                  <h2 class="worksDetail_title">
-                    <?php echo esc_html(get_the_title()); ?>
-                  </h2>
+				<h2 class="worksDetail_title">
+  <?php echo wp_kses(get_the_title(), array('br' => array())); ?>
+</h2>
 
 
                   <!-- 地域・工期・発注者 -->

@@ -966,19 +966,19 @@ main#main {
       .pageLink {
         font-weight: bold;
         font-size: 1.8rem;
-        border: 2px solid $magenta;
+        border: 2px solid $green;
         border-radius: 50px;
         margin: 5px;
-        color: $magenta;
+        color: $green;
         text-align: center;
 
         @include md {
           margin: 10px;
         }
         &.current {
-          background-color: $magenta;
+          background-color: $green;
           color: $white;
-          border-color: $magenta;
+          border-color: $green;
         }
         &.next,
         &.prev {
@@ -999,6 +999,10 @@ main#main {
           display: flex;
           justify-content: center;
           align-items: center;
+          font-family: "ab-kokoro-no3", sans-serif;
+font-weight: 400;
+font-style: normal;
+
           @include md {
             width: 44px;
             height: 44px;
@@ -1082,7 +1086,7 @@ main#main {
       }
     }
     &:hover {
-      color: $magenta;
+      color: $green;
       border-color: $lMagenta;
       .arrow {
         transform: translate(0%, -50%);
