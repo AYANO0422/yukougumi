@@ -34,23 +34,7 @@ $architecture_items = array(
 );
 
 
-// 建築事業の施工実績カテゴリー
-$works_term = get_term_by(
-    'slug',
-    'archi',
-    'works_cat'
-);
 
-$works_url = get_post_type_archive_link('works');
-
-if ($works_term && !is_wp_error($works_term)) {
-
-    $term_url = get_term_link($works_term);
-
-    if (!is_wp_error($term_url)) {
-        $works_url = $term_url;
-    }
-}
 ?>
 
 
@@ -246,23 +230,19 @@ if ($works_term && !is_wp_error($works_term)) {
                     </div><!-- /.worksList_row -->
 
 
-                    <?php if ($works_url) : ?>
+                    <div class="serviceWorks__more">
 
-                        <div class="serviceWorks__more">
+    <a href="<?php echo esc_url(get_post_type_archive_link('works')); ?>"
+       class="serviceButton">
 
-                            <a href="<?php echo esc_url($works_url); ?>"
-                               class="serviceButton">
+        施工実績一覧を見る
 
-                                施工実績一覧を見る
+        <span class="serviceButton__arrow"
+              aria-hidden="true"></span>
 
-                                <span class="serviceButton__arrow"
-                                      aria-hidden="true"></span>
+    </a>
 
-                            </a>
-
-                        </div>
-
-                    <?php endif; ?>
+</div><!-- /.serviceWorks__more -->
 
                 </div><!-- /.container -->
 
