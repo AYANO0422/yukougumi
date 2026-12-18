@@ -156,9 +156,31 @@ $version = "?ver=" . $the_theme->get( 'Version' );
               <article class="worksDetail_inner">
 
                 <!-- 施工実績タイトル -->
-                <div class="worksDetail_header">
+<div class="worksDetail_header">
 
-				<h2 class="worksDetail_title">
+<!-- 施工実績カテゴリ -->
+<?php
+$works_categories = get_the_terms($post_id, 'works_cat');
+?>
+
+<?php if ($works_categories && !is_wp_error($works_categories)) : ?>
+
+  <div class="worksDetail_categories">
+
+    <?php foreach ($works_categories as $category) : ?>
+
+      <span class="worksDetail_category worksDetail_category--<?php echo esc_attr($category->slug); ?>">
+        <?php echo esc_html($category->name); ?>
+      </span>
+
+    <?php endforeach; ?>
+
+  </div><!-- /.worksDetail_categories -->
+
+<?php endif; ?>
+
+<!-- タイトル -->
+<h2 class="worksDetail_title">
   <?php echo wp_kses(get_the_title(), array('br' => array())); ?>
 </h2>
 
@@ -284,22 +306,13 @@ $version = "?ver=" . $the_theme->get( 'Version' );
                 <?php endif; ?>
 
 
-                <!-- 一覧へ戻る -->
-                <div class="container">
-          <div class="row justify-content-center align-items-center">
-            <div class="col-12">
-              <div class="moreBtnWrapper mt-5 mx-auto">
-                <a href="javascript:history.back();" class="moreBtn">
-                  <div class="inner">BACK</div><!-- /.inner -->
-                  <svg width="36.266" height="9.478" viewBox="0 0 36.266 9.478">
-                    <path d="M2521.6,2802.04h34.846l-10.69-8.588" transform="translate(-2521.603 -2793.062)" fill="none" stroke="#fff" stroke-width="2" />
-                  </svg>
-                </a><!-- /.moreBtn -->
-                <div class="matt"></div><!-- /.matt -->
-              </div><!-- /.btnWrapper -->
-            </div><!-- /.col-12 -->
-          </div><!-- /.row -->
-        </div><!-- /.container -->
+                <!-- 前のページへ戻る -->
+<div class="worksDetail_back">
+  <a href="javascript:history.back();" class="serviceButton">
+  施工実績一覧へ戻る
+    <span class="serviceButton__arrow" aria-hidden="true"></span>
+  </a>
+</div><!-- /.worksDetail_back -->
 
               </article><!-- /.worksDetail_inner -->
 

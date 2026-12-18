@@ -279,21 +279,27 @@ if ( is_front_page() || is_page('top') ) {
     );
     }
     // SERVICE
-    if (is_page('service') || is_page('civil')|| is_page('architecture')|| is_page('horse')) {
-        wp_enqueue_style(
-            'service-style',
-            get_stylesheet_directory_uri() . '/assets/service/css/custom.css',
-            array(),
-            $the_theme->get('Version')
-        );
-        wp_enqueue_script(
-            'service-js',
-            get_stylesheet_directory_uri() . '/assets/service/functions.js',
-            array('jquery'),
-            $the_theme->get('Version'),
-            true
-        );
-        }
+if (is_page(array(
+    'service',
+    'civil',
+    'architecture',
+    'horse'
+))) {
+
+    $service_css_path = get_stylesheet_directory()
+        . '/assets/service/css/custom.css';
+
+    wp_enqueue_style(
+        'service-style',
+        get_stylesheet_directory_uri()
+            . '/assets/service/css/custom.css',
+        array(),
+        file_exists($service_css_path)
+            ? filemtime($service_css_path)
+            : $the_theme->get('Version')
+    );
+
+}
     // News
 if (is_post_type_archive('news') || is_singular('news') || is_tax('news_cat')) {
     $news_css_path = get_stylesheet_directory() . '/assets/news/css/custom.css';

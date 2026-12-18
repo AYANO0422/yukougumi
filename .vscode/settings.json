@@ -6,5 +6,10 @@
       "savePath": "~/../css"
     }
   ],
-  "liveSassCompile.settings.generateMap": true
+  "liveSassCompile.settings.generateMap": true,
+  "liveSassCompile.settings.excludeList": [
+    "**/node_modules/**",
+    "**/.vscode/**",
+    "**/src/**"
+  ]
 }

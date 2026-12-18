@@ -1,114 +1,358 @@
 <?php
-/**
- * The template for displaying all pages
- *
- * This is the template that displays all pages by default.
- * Please note that this is the WordPress construct of pages
- * and that other 'pages' on your WordPress site will use a
- * different template.
- *
- * @package Understrap
- */
-
-// Exit if accessed directly.
-defined( 'ABSPATH' ) || exit;
-
+defined('ABSPATH') || exit;
 get_header();
-$the_theme = wp_get_theme();
-$version = "?ver=".$the_theme->get( 'Version' );
 
+$img_path = get_stylesheet_directory_uri() . '/assets/service/img/architecture/';
+
+// 施工分野
+$architecture_items = array(
+
+    array(
+        'title' => '建築一式工事',
+        'image' => 'architecture01.jpg',
+        'text'  => '学校や医療施設などの公共性が求められる建築物から、デザイン性や快適性を重視する商業施設、機能性や動線計画が重要となる工場まで、幅広い建築工事に対応しています。<br />当社では、豊富な施工実績と培ってきた技術力を活かし、お客様の多様なニーズや施設の用途に応じた最適なプランをご提案いたします。安全性・品質・快適性を追求し、より豊かな空間づくりに取り組んでいます。',
+    ),
+
+    array(
+        'title' => '仮設足場工事',
+        'image' => 'architecture02.jpg',
+        'text'  => '建築物や構造物の施工、外壁塗装などに必要となる仮設足場や養生シートの設置を行っています。仮設足場は、作業に携わる人々の安全を確保し、工事を円滑に進めるための重要な設備です。<br />当社では、現場の状況や施工内容に応じた適切な足場の設置を行い、安全管理を徹底しています。作業員の安全を守るとともに、円滑な工程管理を通じて、お客様の利益と信頼につながる丁寧な施工を心掛けています。',
+    ),
+
+    array(
+        'title' => '土工事',
+        'image' => 'architecture03.jpg',
+        'text'  => '土工事は、建築物や構造物の施工に伴う掘削、土砂の運搬などを行う工事であり、建物の基礎や地下構造物を築くための重要な工程です。<br />当社では、地形や地質、地下水などの現場条件を十分に把握し、必要に応じて排水や土留めなどの対策を講じています。綿密な施工計画と適切な工程管理により、安全で確実な施工を行い、建築物を支える強固な基盤づくりに努めています。',
+    ),
+
+    array(
+        'title' => '外構工事',
+        'image' => 'architecture04.jpg',
+        'text'  => '外構工事は、フェンスや門扉、駐車スペース、植栽など、建築物の周辺環境を整備する工事です。建物の印象を高めるだけでなく、安全性や利便性、快適性を向上させる重要な役割を担っています。<br />当社では、石材やタイル、コンクリートをはじめ、排水設備や配管、植栽などに関する幅広い知識と技術を活かし、建築物や周辺環境との調和に配慮した施工を行っています。機能性と景観を兼ね備えた、快適な空間づくりをご提案いたします。',
+    ),
+
+);
+
+
+// 建築事業の施工実績カテゴリー
+$works_term = get_term_by(
+    'slug',
+    'archi',
+    'works_cat'
+);
+
+$works_url = get_post_type_archive_link('works');
+
+if ($works_term && !is_wp_error($works_term)) {
+
+    $term_url = get_term_link($works_term);
+
+    if (!is_wp_error($term_url)) {
+        $works_url = $term_url;
+    }
+}
 ?>
 
-<div id="page-wrapper">
-  <div id="content" tabindex="-1">
-	<main class="site-main" id="main">
-	  <section id="herohead">
-		<div class="overlayer">
-		  <div class="head_titarea">
-      <div class="pageJPTitle">事業案内</div><!-- /.pageJPTitle --> 
-      <h1 class="pageTitle">SERVICE</h1><!-- /.pageTitle -->
-			</div><!-- /.head_titarea -->
-		  </div><!-- /.overlayer -->
-	  </section><!-- /#herohead -->
 
-	  
+<div id="service-wrapper"
+     class="serviceDetail serviceDetail--architecture">
 
-
+    
+<section id="herohead">
+<div class="overlayer">
+  <div class="head_titarea">
+  <div class="pageJPTitle">事業案内</div><!-- /.pageJPTitle --> 
+  <h1 class="pageTitle">SERVICE</h1><!-- /.pageTitle -->
+	</div><!-- /.head_titarea -->
+  </div><!-- /.overlayer -->
+</section><!-- /#herohead -->
 
 
-<main id="company">
-    <section id="breadcrumb">
-	  <div class="container">
-	    <div class="row justify-content-center">
-		  <?php include_once(get_stylesheet_directory() . '/global-templates/breadcrumb.php'); ?>
-	    </div><!-- /.row -->
-	  </div><!-- /.container -->
-  	</section><!-- /#detail -->
+    <main id="serviceDetail">
 
 
+        <section id="breadcrumb">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <?php include_once(get_stylesheet_directory() . '/global-templates/breadcrumb.php'); ?>
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /#breadcrumb -->
 
-    <section class="companyMessage">
-      <div class="container">
-     	<div class="sectionTitle">
-          <h1>建築事業</h1>
-          <span></span>
-        </div><!-- /.sectionTitle -->
+        <div class="serviceDetailTitle">
 
-        <!--
+    <div class="serviceDetailTitle__icon">
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/service/img/icon_archi.svg'); ?>" alt="">
+    </div>
 
-    	<div class="companyMessage__inner">
-        <h3>計画から施工完了まで、一貫した自社施工体制</h3>
-		    <div class="companyMessage__content">
-			    <div class="companyMessage__text">
-        	  <p>
-              友興組の大きな強みの一つが、計画から施工完了までを自社で一貫して対応できる施工体制です。<br />
-              工事によっては、工程ごとに複数の協力会社へ発注するケースも少なくありません。しかし、その分、情報共有や連携が複雑になり、伝達ミスや工程の遅れにつながる可能性もあります。<br />
-              友興組では、現場監督をはじめ、各工程の専門スタッフが連携しながら工事を進めるため、計画立案から施工、完成までをワンストップで対応することが可能です。<br />
-              長年培ってきた技術力とチームワークを活かし、安全・品質・工程を徹底管理。お客様に安心してお任せいただける施工体制で、一つひとつの現場に責任を持って取り組んでいます。
-            </p>
+    <div class="serviceDetailTitle__en">
+        ARCHITECTURE
+    </div>
+
+    <h2 class="serviceDetailTitle__jp">
+        建築事業
+    </h2>
+
+</div><!-- /.serviceDetailTitle -->
+
+
+        <!-- ========================================
+             建築事業紹介
+        ========================================= -->
+
+        <section class="serviceDetailIntro">
+
+            <div class="serviceDetailIntro__inner">
+
+                <h2 class="serviceDetailIntro__title">
+                    多様なニーズに応える建築で、<br>
+                    快適で豊かな空間を創造する。
+                </h2>
+
+                <div class="serviceDetailIntro__text">
+
+                    <p>
+                        当社の建築事業は、教育施設や医療・福祉施設、オフィス、商業施設、工場、住宅など、幅広い分野における建築工事を手掛けています。長年にわたり培ってきた豊富な経験と確かな技術力を活かし、建築物の用途やお客様の多様なニーズに応じた施工を行っています。安全性や品質はもちろん、機能性・快適性・デザイン性にも配慮し、一つひとつの工事に誠実に取り組んでいます。
+                    </p>
+
+                    <p>
+                        人々が集い、働き、暮らす空間を創造する企業として、周辺環境との調和を図りながら、地域社会の発展とより豊かな生活環境の実現に貢献してまいります。
+                    </p>
+
+                </div>
+
             </div>
-            <div class="companyMessage__photo">
-              <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/company/img/features/features_img1.jpg" alt="代表取締役 安藤 文久">
+
+        </section><!-- /.serviceDetailIntro -->
+
+
+        <!-- ========================================
+             主な施工分野
+        ========================================= -->
+
+        <section class="serviceField">
+
+            <div class="serviceField__inner">
+
+                <div class="serviceSectionTitle">
+
+                    <h2 class="serviceSectionTitle__jp">
+                        主な施工分野
+                    </h2>
+
+                    <div class="serviceSectionTitle__en">
+                        CONSTRUCTION FIELD
+                    </div>
+
+                </div>
+
+
+                <div class="row serviceField__row">
+
+                    <?php foreach ($architecture_items as $item) : ?>
+
+                        <div class="col-6 col-md-4 col-lg-3 serviceField__col">
+
+                            <article class="serviceField__card">
+
+                                <div class="serviceField__image">
+
+                                    <img
+                                        src="<?php echo esc_url($img_path . $item['image']); ?>"
+                                        alt="<?php echo esc_attr($item['title']); ?>"
+                                        loading="lazy">
+
+                                </div>
+
+                                <div class="serviceField__body">
+
+                                    <h3 class="serviceField__title">
+
+                                        <?php echo esc_html($item['title']); ?>
+
+                                    </h3>
+
+                                    <p class="serviceField__text">
+                                        <?php echo wp_kses($item['text'], array('br' => array())); ?>
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
 
             </div>
-          </div>
-        </div>
+
+        </section><!-- /.serviceField -->
 
 
-        <div class="companyMessage__inner">
-        <h3>民間工事から公共工事まで、幅広い実績</h3>
-		    <div class="companyMessage__content">
-          <div class="companyMessage__photo">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/company/img/features/features_img2.jpg" alt="代表取締役 安藤 文久">
-          </div>
-			    <div class="companyMessage__text">
-        	  <p>
-              友興組は創業以来、民間工事を中心に数多くの施工を手がけ、確かな技術力と信頼を積み重ねてきました。<br />
-              その実績が評価され、現在では国や地方自治体などが発注する公共工事にも携わり、地域のインフラ整備や街づくりにも貢献しています。<br />
-              民間工事で培った柔軟な対応力と、公共工事で求められる高い品質・安全管理。その両方を兼ね備えていることが、私たちの強みです。<br />
-              これからも「信用第一・安心第一」の理念を大切に、一つひとつの現場に真摯に向き合い、確かな技術と豊富な経験を活かして、お客様の期待を超える品質を提供し続けます。
-            </p>
+        <!-- ========================================
+             建築事業の施工実績
+        ========================================= -->
+
+        <?php
+        $architecture_works = new WP_Query(array(
+            'post_type'      => 'works',
+            'post_status'    => 'publish',
+            'posts_per_page' => 3,
+            'orderby'        => 'date',
+            'order'          => 'DESC',
+            'no_found_rows'  => true,
+            'tax_query'      => array(
+                array(
+                    'taxonomy' => 'works_cat',
+                    'field'    => 'slug',
+                    'terms'    => 'archi',
+                ),
+            ),
+        ));
+        ?>
+
+
+        <?php if ($architecture_works->have_posts()) : ?>
+
+            <section class="serviceWorks">
+
+                <div class="container">
+
+                    <div class="serviceSectionTitle">
+
+                        <div class="serviceSectionTitle__en">
+                            WORKS
+                        </div>
+
+                        <h2 class="serviceSectionTitle__jp">
+                            建築事業の施工実績
+                        </h2>
+
+                    </div>
+
+
+                    <div class="row worksList_row">
+
+                        <?php while ($architecture_works->have_posts()) : ?>
+
+                            <?php $architecture_works->the_post(); ?>
+
+                            <?php get_template_part('global-templates/works-card'); ?>
+
+                        <?php endwhile; ?>
+
+                    </div><!-- /.worksList_row -->
+
+
+                    <?php if ($works_url) : ?>
+
+                        <div class="serviceWorks__more">
+
+                            <a href="<?php echo esc_url($works_url); ?>"
+                               class="serviceButton">
+
+                                施工実績一覧を見る
+
+                                <span class="serviceButton__arrow"
+                                      aria-hidden="true"></span>
+
+                            </a>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                </div><!-- /.container -->
+
+            </section><!-- /.serviceWorks -->
+
+        <?php endif; ?>
+
+        <?php wp_reset_postdata(); ?>
+
+
+        <!-- ========================================
+             他の事業ページへのナビゲーション
+        ========================================= -->
+
+        <section class="serviceNavigation">
+
+            <div class="serviceNavigation__inner">
+
+                <div class="row serviceNavigation__row">
+
+
+                    <div class="col-12 col-md-4">
+
+                        <a href="<?php echo esc_url(home_url('/service/')); ?>"
+                           class="serviceNavigation__link serviceNavigation__link--all">
+
+                            <span class="serviceNavigation__en">
+                                SERVICE
+                            </span>
+
+                            <span class="serviceNavigation__jp">
+                                事業案内
+                            </span>
+
+                            <span class="serviceNavigation__arrow"></span>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <a href="<?php echo esc_url(home_url('/service/civil/')); ?>"
+                           class="serviceNavigation__link serviceNavigation__link--civil">
+
+                            <span class="serviceNavigation__en">
+                                CIVIL ENGINEERING
+                            </span>
+
+                            <span class="serviceNavigation__jp">
+                                土木事業
+                            </span>
+
+                            <span class="serviceNavigation__arrow"></span>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <a href="<?php echo esc_url(home_url('/service/horse/')); ?>"
+                           class="serviceNavigation__link serviceNavigation__link--horse">
+
+                            <span class="serviceNavigation__en">
+                                HORSE AFFAIR
+                            </span>
+
+                            <span class="serviceNavigation__jp">
+                                馬事事業
+                            </span>
+
+                            <span class="serviceNavigation__arrow"></span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
-            
-          </div>
-        </div>
-      </div>
-    </section> 
+
+        </section><!-- /.serviceNavigation -->
 
 
+    </main><!-- /#serviceDetail -->
+
+</div><!-- /#service-wrapper -->
 
 
-  <?php include_once(get_stylesheet_directory() . '/global-templates/company-nav.php'); ?>
-
-  -->
-
-
-			
-
-
-	</main><!-- /#vision -->
-  </div><!-- #content -->
-</div><!-- #page-wrapper -->
-
-<?php
-get_template_part('footer2');
+<?php get_template_part('footer2'); ?>

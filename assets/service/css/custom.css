@@ -1,9 +1,10 @@
+@charset "UTF-8";
 .sectionTitle {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 5rem;
 }
 .sectionTitle h1 {
-  font-size: 4.5rem;
+  font-size: 5.5rem;
   font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -29,7 +30,7 @@ h2 {
 h3 {
   font-size: 3rem;
   line-height: 2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   border-left: 10px solid #53aba7;
   padding-left: 2rem;
   margin-bottom: 4rem;
@@ -41,7 +42,7 @@ h3 {
 h4 {
   font-size: 2.5rem;
   line-height: 2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   margin-bottom: 4rem;
   font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
@@ -49,656 +50,1096 @@ h4 {
 }
 
 /*=============================================
-=            HEROHEAD            =
+=            SERVICE WRAPPER                 =
 =============================================*/
-#herohead {
-  background-image: url(../img/service_back.jpg);
+#service-wrapper #herohead {
+  background-image: url("../img/service_back.jpg");
+}
+#service-wrapper #herohead .pageJPTitle {
+  margin: 0;
 }
 
-/*=====  End of HEROHEAD  ======*/
-#company {
-  background: linear-gradient(135deg, #fbfefe, #e6f7f4, #f3faf7, #e6f3f0);
-  background-size: 300% 300%;
-  animation: gradientFlow 3s ease infinite;
-}
-#company .txt {
-  font-size: 1.6rem;
-  line-height: 2.2;
-  color: #3e3e3e;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.08em;
-}
-#company .txt p {
-  margin-bottom: 3.5rem;
-}
-#company {
-  /*=============================================
-  =            vision            =
-  =============================================*/
-}
-#company .visionConcept {
-  padding: 5rem 0 4rem;
-}
-#company .visionConcept__inner {
-  max-width: 900px;
-  margin: 0 auto;
-}
-#company .visionConcept h2 {
-  font-size: 3.5rem;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  margin-bottom: 5rem;
-}
-#company .visionConcept__text {
-  font-size: 1.6rem;
-  line-height: 2.2;
-  color: #3e3e3e;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.08em;
-}
-#company .visionConcept__text p {
-  margin-bottom: 3.5rem;
-}
-#company .visionPolicy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  background: #ffffff;
-  border-radius: 8px;
-  padding: 3.5rem 4.5rem;
-  margin-top: 8rem;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
-}
-#company .visionPolicy__content .policy_tit {
-  font-size: 3.5rem;
-  margin-bottom: 2rem;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-#company .visionPolicy__content .policy_tit::before {
-  content: "";
-  display: inline-block;
-  width: 25px;
-  height: 25px;
-  border: 2px solid #53aba7;
-  border-radius: 50%;
-  background: radial-gradient(circle, #53aba7 0 8px, transparent 9px);
-  flex-shrink: 0;
-}
-#company .visionPolicy__content p {
-  font-size: 1.4rem;
-  line-height: 2;
-  color: #3e3e3e;
-  margin-bottom: 0;
-}
-#company .visionPolicy__image img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-#company .visionPhoto {
-  background-image: url(../img/vision/vision_photo.jpg);
-  background-size: cover;
-  background-attachment: inherit;
-  background-position: center center;
-  background-repeat: inherit;
+/*=============================================
+=            SERVICE BACKGROUND              =
+=============================================*/
+#service {
   position: relative;
-  height: 250px;
+  padding-bottom: 60px;
+  background: radial-gradient(ellipse at 90% 30%, rgba(222, 242, 244, 0.65) 0%, transparent 55%), radial-gradient(ellipse at 10% 85%, rgba(221, 242, 234, 0.65) 0%, transparent 55%), #fff;
 }
 @media only screen and (min-width: 768px) {
-  #company .visionPhoto {
-    height: 420px;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    position: relative;
+  #service {
+    padding-bottom: 100px;
   }
 }
-#company .companyMessage {
-  padding: 8rem 0;
+@media only screen and (min-width: 992px) {
+  #service {
+    padding-bottom: 120px;
+  }
 }
-#company .companyMessage__inner {
-  max-width: 900px;
-  margin: 0 auto 8rem;
+
+/*=============================================
+=            SERVICE INTRO                   =
+=============================================*/
+.serviceIntro {
+  padding: 35px 0 45px;
 }
-#company .companyMessage__content {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-#company .companyMessage__text {
-  font-size: 1.4rem;
-  line-height: 2.5;
-  color: #3e3e3e;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.08em;
-}
-#company .companyMessage__profile {
-  width: 80%;
+.serviceIntro__inner {
+  width: 90%;
+  max-width: 1000px;
   margin: 0 auto;
 }
-#company .companyMessage__profile img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1/1;
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-#company .companyMessage__profile .position {
-  font-size: 1.2rem;
-  margin: 1.5rem 0 0.3rem;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  line-height: 1.5;
-}
-#company .companyMessage__profile .name {
+.serviceIntro__title {
+  margin: 0 0 25px;
+  color: #3e3e3e;
   font-size: 2.5rem;
+  line-height: 1.6;
   letter-spacing: 0.1em;
   font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
   font-style: normal;
-  line-height: 1.8;
 }
-#company .companyMessage__profile .name span {
-  font-size: 1.3rem;
-  color: #53aba7;
-  margin-left: 0.5rem;
-  font-family: "ab-kokoro-no3", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.08em;
-}
-#company .companyMessage__photo {
-  width: 50%;
-  margin: 0 auto;
-}
-#company .companyMessage__photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1/1;
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-@media (min-width: 768px) {
-  #company .sectionTitle {
-    margin-bottom: 6rem;
-  }
-  #company .sectionTitle h1 {
-    font-size: 5.5rem;
-  }
-  #company .sectionTitle h2 {
-    font-size: 3.5rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    margin: 0;
-  }
-  #company .visionConcept {
-    padding: 8rem 0;
-  }
-  #company .visionConcept h2 {
-    font-size: 4.5rem;
-  }
-  #company .visionConcept__text {
-    font-size: 1.5rem;
-  }
-  #company .visionPolicy {
-    flex-direction: row;
-    align-items: center;
-    gap: 3rem;
-  }
-  #company .visionPolicy__content {
-    flex: 1;
-  }
-  #company .visionPolicy__image {
-    width: 35%;
-  }
-  #company .visionPhoto img {
-    height: auto;
-    max-height: 500px;
-  }
-  #company .companyMessage {
-    padding: 8rem 0;
-  }
-  #company .companyMessage__inner > h3 {
-    font-size: 3rem;
-  }
-  #company .companyMessage__content {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 3rem;
-  }
-  #company .companyMessage__text {
-    flex: 1;
-  }
-  #company .companyMessage__profile {
-    width: 35%;
-    margin: 0;
-  }
-  #company .companyMessage__photo {
-    width: 50%;
-    margin: 0;
-  }
-}
-
-@keyframes gradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-/*=====  End of vision  ======*/
-.companyNav {
-  padding: 6rem 0;
-  background: #f6fdfd;
-}
-.companyNav .container {
-  max-width: 800px;
-  margin: 0 auto;
-}
-.companyNav__list {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-.companyNav__list li {
-  flex: 1;
-}
-.companyNav .arrowLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.serviceIntro__text {
   color: #3e3e3e;
-  text-decoration: none;
-  font-size: 1.6rem;
-}
-.companyNav .arrowLink .arrowLinkText {
-  position: relative;
-  display: inline-block;
+  font-size: 1.5rem;
+  line-height: 2.1;
+  letter-spacing: 0.05em;
   font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
   font-style: normal;
-  letter-spacing: 0.05em;
 }
-.companyNav .arrowLink .arrowLinkText::after {
+.serviceIntro__text p {
+  margin: 0;
+}
+@media only screen and (min-width: 768px) {
+  .serviceIntro {
+    padding: 50px 0 60px;
+  }
+  .serviceIntro__title {
+    font-size: 3.2rem;
+    margin-bottom: 30px;
+  }
+  .serviceIntro__text {
+    font-size: 1.4rem;
+    line-height: 2.2;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceIntro {
+    padding: 60px 0 70px;
+  }
+  .serviceIntro__title {
+    font-size: 3.6rem;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .serviceIntro__title {
+    font-size: 4.5rem;
+  }
+}
+
+/*=============================================
+=            SERVICE LIST                    =
+=============================================*/
+.serviceList__inner {
+  width: 92%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.serviceList__row {
+  --bs-gutter-x: 1.5rem;
+  row-gap: 20px;
+  align-items: stretch;
+}
+.serviceList__col {
+  display: flex;
+  min-width: 0;
+}
+@media only screen and (min-width: 768px) {
+  .serviceList__row {
+    --bs-gutter-x: 2rem;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceList__row {
+    --bs-gutter-x: 1.5rem;
+  }
+}
+
+/*=============================================
+=            SERVICE CARD                    =
+=============================================*/
+.serviceCard {
+  --service-color: $green;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 15px;
+  background-color: #ffffff;
+  border: 1px solid #e5e9e7;
+  border-radius: 20px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+  scroll-margin-top: 100px;
+}
+.serviceCard--civil {
+  --service-color: #53aba7;
+}
+.serviceCard--architecture {
+  --service-color: #bb7a8a;
+}
+.serviceCard--horse {
+  --service-color: #28619f;
+}
+.serviceCard__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+}
+.serviceCard__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.serviceCard__heading {
+  padding: 25px 0 20px;
+  text-align: center;
+}
+.serviceCard__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 15px;
+}
+.serviceCard__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.serviceCard__en {
+  margin-bottom: 3px;
+  color: var(--service-color);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  letter-spacing: 0em;
+  font-family: "ab-kokoro-no3", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceCard__title {
+  margin: 0;
+  color: #3e3e3e;
+  font-size: 2.8rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceCard__body {
+  flex: 1;
+  padding: 0 5px 10px;
+  color: #3e3e3e;
+  font-size: 1.4rem;
+  line-height: 2.1;
+  letter-spacing: 0.05em;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceCard__body p {
+  margin: 0;
+  font-size: 1.4rem;
+}
+@media only screen and (min-width: 768px) {
+  .serviceCard {
+    padding: 20px;
+  }
+  .serviceCard__heading {
+    padding: 30px 0 20px;
+  }
+  .serviceCard__icon {
+    width: 45px;
+    height: 45px;
+  }
+  .serviceCard__title {
+    font-size: 3rem;
+  }
+  .serviceCard__body {
+    font-size: 1.5rem;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceCard {
+    scroll-margin-top: 120px;
+  }
+  .serviceCard__heading {
+    padding: 30px 0 20px;
+  }
+  .serviceCard__body {
+    padding: 0 5px 10px;
+    font-size: 1.5rem;
+    line-height: 2.1;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .serviceCard__title {
+    font-size: 3.2rem;
+  }
+}
+
+/*=============================================
+=            SERVICE CARD LINK                =
+=============================================*/
+.serviceCard__link {
+  display: flex;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.serviceCard__link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.serviceCard__link:hover .serviceCard {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  border-color: var(--service-color);
+}
+.serviceCard__link:hover .serviceCard__image img {
+  transform: scale(1.05);
+}
+.serviceCard__link:hover .serviceCard__title {
+  color: var(--service-color);
+}
+.serviceCard__link:hover .serviceCard__arrow {
+  transform: translateX(5px);
+}
+.serviceCard__link:hover .serviceCard__more span:first-child::after {
+  transform: scaleX(1);
+}
+.serviceCard {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.serviceCard__image img {
+  transition: transform 0.6s ease;
+}
+.serviceCard__title {
+  transition: color 0.3s ease;
+}
+.serviceCard__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 5px 0;
+  padding: 20px 5px 5px;
+  border-top: 1px solid var(--service-color);
+  color: var(--service-color);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceCard__more span:first-child {
+  position: relative;
+}
+.serviceCard__more span:first-child::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -3px;
   width: 100%;
   height: 1px;
-  background: #53aba7;
+  background-color: currentColor;
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
-.companyNav .arrowLink .arrowLinkArrow {
+.serviceCard__arrow {
   position: relative;
   display: block;
-  width: 35px;
-  height: 6px;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+  width: 25px;
+  height: 10px;
+  transition: transform 0.3s ease;
 }
-.companyNav .arrowLink .arrowLinkArrow::before {
+.serviceCard__arrow::before {
   content: "";
   position: absolute;
   right: 0;
-  bottom: 1px;
-  width: 30px;
+  bottom: 0;
+  width: 25px;
   height: 1px;
-  background: currentColor;
+  background-color: currentColor;
 }
-.companyNav .arrowLink .arrowLinkArrow::after {
+.serviceCard__arrow::after {
   content: "";
   position: absolute;
   right: 0;
-  bottom: 1px;
-  width: 6px;
+  bottom: 0;
+  width: 9px;
   height: 1px;
-  background: currentColor;
+  background-color: currentColor;
   transform: rotate(45deg);
   transform-origin: right center;
 }
-.companyNav .arrowLink:hover .arrowLinkText::after {
-  transform: scaleX(1);
-}
-.companyNav .arrowLink:hover .arrowLinkText {
-  transform: translateX(7px);
-  transition: 0.2s ease-in-out;
-}
-.companyNav .arrowLink:hover .arrowLinkArrow {
-  transform: translateX(7px);
-}
-@media (min-width: 768px) {
-  .companyNav {
-    padding: 7rem 0;
-  }
-  .companyNav__list {
-    flex-direction: row;
-    justify-content: center;
-    gap: 6rem;
-  }
-  .companyNav .arrowLink {
-    font-size: 1.5rem;
-    white-space: nowrap;
+@media only screen and (min-width: 768px) {
+  .serviceCard__more {
+    margin-top: 15px;
+    padding-top: 15px;
+    font-size: 1.3rem;
+    letter-spacing: 0.01em;
   }
 }
 
 /*=============================================
-=            companyProfile            =
+=            SERVICE DETAIL                   =
 =============================================*/
-.companyProfile {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 8rem 0;
+.serviceDetail {
+  --service-color: #53aba7;
+  --service-bg: #f1f6f4;
 }
-.companyProfile__table {
-  width: 100%;
-  margin: 0 0 6rem;
-  border-top: 1px solid #f5f5f5;
-  border-left: 1px solid #f5f5f5;
+.serviceDetail--civil {
+  --service-color: #53aba7;
+  --service-bg: #f1f6f4;
+}
+.serviceDetail--civil #herohead {
+  background-image: url("../img/civil/hero.jpg");
+}
+.serviceDetail--architecture {
+  --service-color: #bb7a8a;
+  --service-bg: #faf3f5;
+}
+.serviceDetail--architecture #herohead {
+  background-image: url("../img/architecture/hero.jpg");
+}
+.serviceDetail--horse {
+  --service-color: #28619f;
+  --service-bg: #f0f5f8;
+}
+.serviceDetail--horse #herohead {
+  background-image: url("../img/horse/hero.jpg");
+}
+
+#serviceDetail {
+  background-color: var(--service-bg);
+}
+
+/*=============================================
+=            COMMON SECTION TITLE             =
+=============================================*/
+.serviceSectionTitle {
+  margin-bottom: 30px;
+  text-align: center;
+}
+.serviceSectionTitle__en {
+  margin-bottom: 5px;
+  color: var(--service-color);
+  font-size: 1.2rem;
+  letter-spacing: 0em;
+  font-family: "ab-kokoro-no3", sans-serif;
+  font-weight: 400;
+}
+.serviceSectionTitle__jp {
+  margin: 0;
+  color: #3e3e3e;
+  font-size: 2.6rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
   font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.1em;
 }
-.companyProfile__row {
-  display: grid;
-  grid-template-columns: 30% 70%;
-}
-.companyProfile__row dt,
-.companyProfile__row dd {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 1.5rem 2rem;
-  border-right: 1px solid #f5f5f5;
-  border-bottom: 1px solid #f5f5f5;
-  font-size: 1.4rem;
-  line-height: 1.8;
-}
-.companyProfile__row dt {
-  justify-content: center;
-  background: #53aba7;
-  color: #ffffff;
-  font-weight: 600;
-}
-.companyProfile__row dd {
-  background: #ffffff;
-  color: #3e3e3e;
-}
-.companyProfile__row dd a {
-  color: #28619f;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@media (max-width: 767px) {
-  .companyProfile__row {
-    grid-template-columns: 1fr;
+@media only screen and (min-width: 768px) {
+  .serviceSectionTitle {
+    margin-bottom: 40px;
   }
-  .companyProfile__row dt,
-  .companyProfile__row dd {
-    padding: 1rem;
-    font-size: 0.9rem;
+  .serviceSectionTitle__jp {
+    font-size: 3.2rem;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceSectionTitle {
+    margin-bottom: 50px;
+  }
+  .serviceSectionTitle__jp {
+    font-size: 3.6rem;
   }
 }
 
-.businessContent {
-  padding: 4rem 0 5rem;
+/*=============================================
+=            SERVICE DETAIL INTRO             =
+=============================================*/
+.serviceDetailIntro {
+  padding: 10px 0 50px;
 }
-.businessContent__inner, .businessContent__inner2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  background: rgba(255, 255, 255, 0.65);
-  padding: 2rem 1.5rem;
-  margin-bottom: 6rem;
-  border-radius: 10px;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.1em;
+.serviceDetailIntro__inner {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
 }
-.businessContent__inner h4, .businessContent__inner2 h4 {
-  position: relative;
-  grid-column: 1/-1;
-  width: 100%;
-  padding-left: 2rem;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 2.5rem;
-}
-.businessContent__inner h4::before, .businessContent__inner2 h4::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 15px;
-  height: 2px;
-  background: #53aba7;
-}
-.businessContent__inner h4 span, .businessContent__inner2 h4 span {
-  font-size: 1.5rem;
-}
-.businessContent__inner ul, .businessContent__inner2 ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.businessContent__inner ul li, .businessContent__inner2 ul li {
-  position: relative;
-  padding-left: 1.2rem;
-  margin-bottom: 1rem;
-  font-size: 1.3rem;
-  line-height: 1.8;
-  letter-spacing: 0.08em;
+.serviceDetailIntro__title {
+  margin: 0 0 25px;
   color: #3e3e3e;
+  font-size: 2.4rem;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
-.businessContent__inner ul li::before, .businessContent__inner2 ul li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #53aba7;
+.serviceDetailIntro__text {
+  color: #3e3e3e;
+  font-size: 1.5rem;
+  line-height: 2.2;
+  letter-spacing: 0.05em;
 }
-.businessContent__inner ul li:last-child, .businessContent__inner2 ul li:last-child {
+.serviceDetailIntro__text p {
+  margin: 0 0 15px;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceDetailIntro__text p:last-child {
   margin-bottom: 0;
 }
-@media (min-width: 768px) {
-  .businessContent {
-    padding: 5rem 0 6rem;
+@media only screen and (min-width: 768px) {
+  .serviceDetailIntro {
+    padding: 10px 0 70px;
   }
-  .businessContent__inner {
-    grid-template-columns: repeat(3, 1fr);
+  .serviceDetailIntro__title {
+    margin-bottom: 30px;
+    font-size: 3.2rem;
   }
-  .businessContent__inner2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .businessContent__inner, .businessContent__inner2 {
-    gap: 2rem;
-    padding: 3.5rem 3rem;
-  }
-  .businessContent__inner ul li, .businessContent__inner2 ul li {
-    font-size: 1.3rem;
-    margin-bottom: 1.2rem;
+  .serviceDetailIntro__text {
+    font-size: 1.6rem;
   }
 }
-@media (min-width: 1200px) {
-  .businessContent__inner {
-    padding: 4rem 4.5rem;
+@media only screen and (min-width: 992px) {
+  .serviceDetailIntro {
+    padding: 10px 0 90px;
+  }
+  .serviceDetailIntro__title {
+    font-size: 3.6rem;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .serviceDetailIntro__title {
+    font-size: 4rem;
   }
 }
 
-.initiatives {
-  padding: 5rem 0 4rem;
-}
-.initiatives__inner {
-  max-width: 900px;
-  margin: 0 auto 8rem;
-}
-.initiatives h2 {
-  font-size: 3.5rem;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  margin-bottom: 5rem;
-}
-.initiatives__text {
-  font-size: 1.6rem;
-  line-height: 2.2;
-  color: #3e3e3e;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.08em;
-}
-.initiatives__text p {
-  margin-bottom: 3.5rem;
-}
-
-.initiativesAbout {
-  margin-top: 6rem;
-}
-.initiativesAbout__whiteback {
-  display: grid;
-  background: rgba(255, 255, 255, 0.65);
-  padding: 2rem 3.5rem;
-  margin-bottom: 6rem;
-  border-radius: 10px;
-  margin: 5px;
-}
-.initiativesAbout h4 {
-  position: relative;
-  width: 100%;
-  padding-left: 2rem;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-.initiativesAbout h4::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 15px;
-  height: 2px;
-  background: #53aba7;
-}
-.initiativesAbout a img {
-  margin-bottom: 2rem;
-}
-.initiativesAbout a:hover {
-  opacity: 0.8;
-  transition: 0.2s ease-in-out;
-}
-.initiativesAbout p {
-  font-size: 1.2rem;
-  font-family: "tot-shizukamin-stdn", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 0.08em;
-}
-
-/*=====  End of companyProfile  ======*/
 /*=============================================
-=            access            =
+=            CONSTRUCTION FIELD               =
 =============================================*/
-#access {
-  padding: 5rem 0 8rem;
+.serviceField {
+  padding-bottom: 60px;
 }
-#access .accessMap {
+.serviceField__inner {
+  width: 92%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.serviceField__row {
+  --bs-gutter-x: 1.5rem;
+  row-gap: 20px;
+  align-items: stretch;
+}
+.serviceField__col {
+  display: flex;
+  min-width: 0;
+}
+.serviceField__card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 300px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
-#access .accessMap iframe {
+.serviceField__image {
+  width: 100%;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+}
+.serviceField__image img {
   display: block;
   width: 100%;
   height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
 }
-#access .accessInfo {
-  padding: 2rem 1rem;
+.serviceField__body {
+  flex: 1;
+  padding: 15px 12px 20px;
 }
-#access .accessInfo h2 {
-  font-size: 3rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  margin-bottom: 2rem;
-}
-#access .accessInfo__item {
-  margin-bottom: 1.5rem;
-}
-#access .accessInfo__item span {
-  display: block;
-  font-size: 1.5rem;
-  letter-spacing: 0.15em;
-  color: #53aba7;
-  margin-bottom: 0.5rem;
-  font-family: "ab-kokoro-no3", sans-serif;
+.serviceField__title {
+  position: relative;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  color: #3e3e3e;
+  font-size: 2rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
-  font-style: normal;
+  border-left: none;
+  padding-left: 0;
+  text-align: center;
 }
-#access .accessInfo__item p {
-  font-size: 0.9rem;
-  line-height: 2;
+.serviceField__title::after {
+  content: "";
+  position: absolute;
+  left: 46%;
+  bottom: 0;
+  width: 18px;
+  height: 1px;
+  background-color: var(--service-color);
+}
+.serviceField__text {
   margin: 0;
   color: #3e3e3e;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-align: justify;
+  text-justify: inter-character;
   font-family: "tot-shizukamin-stdn", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
-#access .accessInfo__item a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s;
+@media only screen and (min-width: 768px) {
+  .serviceField {
+    padding-bottom: 80px;
+  }
+  .serviceField__row {
+    --bs-gutter-x: 2rem;
+    row-gap: 30px;
+  }
+  .serviceField__body {
+    padding: 20px;
+  }
+  .serviceField__title {
+    font-size: 2rem;
+  }
 }
-#access .accessInfo__item a:hover {
-  color: #53aba7;
+@media only screen and (min-width: 992px) {
+  .serviceField {
+    padding-bottom: 100px;
+  }
+  .serviceField__row {
+    --bs-gutter-x: 2.5rem;
+    row-gap: 30px;
+  }
+  .serviceField__body {
+    padding: 25px 20px;
+  }
+  .serviceField__title {
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    font-size: 2.2rem;
+  }
 }
-@media (min-width: 768px) {
-  #access {
-    padding: 6rem 0 8rem;
-  }
-  #access .accessMap {
-    height: 350px;
-  }
-  #access .accessInfo {
-    padding: 2rem 3rem;
-  }
-  #access .accessInfo h2 {
-    font-size: 3rem;
-  }
-  #access .accessInfo__item {
-    margin-bottom: 2rem;
-  }
-  #access .accessInfo__item p {
-    font-size: 1.5rem;
+@media only screen and (min-width: 1200px) {
+  .serviceField__row {
+    --bs-gutter-x: 3rem;
   }
 }
 
-/*=====  End of companyProfile  ======*//*# sourceMappingURL=custom.css.map */
+/*=============================================
+=            SERVICE WORKS                    =
+=============================================*/
+/*=============================================
+=            SERVICE WORKS                    =
+=============================================*/
+.serviceWorks {
+  padding: 50px 0 60px;
+  background-color: #ffffff;
+}
+.serviceWorks .container {
+  max-width: 1200px;
+}
+.serviceWorks__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+@media only screen and (min-width: 768px) {
+  .serviceWorks {
+    padding: 70px 0 80px;
+  }
+  .serviceWorks__more {
+    margin-top: 50px;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceWorks {
+    padding: 90px 0 100px;
+  }
+  .serviceWorks__more {
+    margin-top: 60px;
+  }
+}
+
+/*=====  End of SERVICE WORKS  ======*/
+/*=============================================
+=            SERVICE NAVIGATION               =
+=============================================*/
+.serviceNavigation {
+  padding: 40px 0 60px;
+  background-color: var(--service-bg);
+}
+.serviceNavigation__inner {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.serviceNavigation__row {
+  --bs-gutter-x: 1.5rem;
+  row-gap: 15px;
+}
+.serviceNavigation__link {
+  --nav-color: $green;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 100px;
+  padding: 20px 45px 20px 25px;
+  background-color: #ffffff;
+  border: 1px solid var(--nav-color);
+  color: #3e3e3e;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.serviceNavigation__link--all {
+  --nav-color: #aaa;
+}
+.serviceNavigation__link--civil {
+  --nav-color: #53aba7;
+}
+.serviceNavigation__link--architecture {
+  --nav-color: #bb7a8a;
+}
+.serviceNavigation__link--horse {
+  --nav-color: #28619f;
+}
+.serviceNavigation__link:hover {
+  background-color: var(--nav-color);
+  color: #ffffff;
+  text-decoration: none;
+}
+.serviceNavigation__link:hover .serviceNavigation__en,
+.serviceNavigation__link:hover .serviceNavigation__arrow {
+  color: #ffffff;
+}
+.serviceNavigation__link:hover .serviceNavigation__arrow {
+  transform: translateX(5px);
+}
+.serviceNavigation__en {
+  margin-bottom: 3px;
+  color: var(--nav-color);
+  font-size: 1.2rem;
+  letter-spacing: 0.15em;
+  font-family: "ab-kokoro-no3", sans-serif;
+  transition: color 0.3s ease;
+}
+.serviceNavigation__jp {
+  font-size: 2rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+}
+.serviceNavigation__arrow {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 25px;
+  height: 10px;
+  margin-top: -5px;
+  color: var(--nav-color);
+  transition: all 0.3s ease;
+}
+.serviceNavigation__arrow::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 25px;
+  height: 1px;
+  background-color: currentColor;
+}
+.serviceNavigation__arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 1px;
+  background-color: currentColor;
+  transform: rotate(45deg);
+  transform-origin: right center;
+}
+@media only screen and (min-width: 768px) {
+  .serviceNavigation {
+    padding: 60px 0 80px;
+  }
+  .serviceNavigation__row {
+    --bs-gutter-x: 2rem;
+  }
+  .serviceNavigation__link {
+    min-height: 120px;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceNavigation {
+    padding: 80px 0 100px;
+  }
+  .serviceNavigation__row {
+    --bs-gutter-x: 3rem;
+  }
+  .serviceNavigation__link {
+    min-height: 130px;
+    padding-left: 30px;
+  }
+  .serviceNavigation__jp {
+    font-size: 2.4rem;
+  }
+}
+
+/*=============================================
+=          SERVICE DETAIL TITLE               =
+=============================================*/
+.serviceDetailTitle {
+  width: 90%;
+  margin: 0 auto;
+  padding: 40px 0 20px;
+  text-align: center;
+}
+.serviceDetailTitle__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 25px;
+}
+.serviceDetailTitle__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.serviceDetailTitle__en {
+  margin-bottom: 12px;
+  color: var(--service-color);
+  font-family: "ab-kokoro-no3", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+}
+.serviceDetailTitle__jp {
+  margin: 0;
+  color: #3e3e3e;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+}
+@media only screen and (min-width: 768px) {
+  .serviceDetailTitle {
+    padding: 60px 0 30px;
+  }
+  .serviceDetailTitle__icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+  }
+  .serviceDetailTitle__en {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+  .serviceDetailTitle__jp {
+    font-size: 4.8rem;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .serviceDetailTitle {
+    padding: 80px 0 40px;
+  }
+  .serviceDetailTitle__icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+  }
+  .serviceDetailTitle__en {
+    font-size: 1.2rem;
+  }
+  .serviceDetailTitle__jp {
+    font-size: 5rem;
+  }
+}
+
+/*=============================================
+=          HORSE AFFAIR                       =
+=============================================*/
+.serviceDetail--horse {
+  --service-color: #28619f;
+  --service-bg: #f0f5f8;
+  /*===========================================
+  =          馬場施設工事                     =
+  ===========================================*/
+}
+.serviceDetail--horse .horseFacility {
+  padding-bottom: 60px;
+}
+.serviceDetail--horse .horseFacility .serviceField__inner {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.serviceDetail--horse .horseFacility__intro {
+  max-width: 1000px;
+  margin: 0 auto 35px;
+  color: #3e3e3e;
+  font-size: 1.5rem;
+  line-height: 2.2;
+  letter-spacing: 0.05em;
+  text-align: justify;
+  text-justify: inter-character;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceDetail--horse .horseFacility__intro p {
+  margin: 0 0 15px;
+}
+.serviceDetail--horse .horseFacility__intro p:last-child {
+  margin-bottom: 0;
+}
+.serviceDetail--horse .horseFacility .serviceField__row {
+  --bs-gutter-x: 2rem;
+  row-gap: 25px;
+  align-items: stretch;
+}
+.serviceDetail--horse .horseFacility .serviceField__col {
+  display: flex;
+  min-width: 0;
+}
+.serviceDetail--horse .horseFacility .serviceField__card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.serviceDetail--horse .horseFacility .serviceField__image {
+  width: 100%;
+  aspect-ratio: 3/1;
+  overflow: hidden;
+}
+.serviceDetail--horse .horseFacility .serviceField__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.serviceDetail--horse .horseFacility .serviceField__body {
+  flex: 1;
+  padding: 25px 20px;
+}
+.serviceDetail--horse .horseFacility .serviceField__title {
+  position: relative;
+  margin: 0 0 20px;
+  padding-bottom: 15px;
+  color: #3e3e3e;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+.serviceDetail--horse .horseFacility .serviceField__title::after {
+  content: "";
+  position: absolute;
+  left: 48%;
+  bottom: 0;
+  width: 18px;
+  height: 1px;
+  background-color: var(--service-color);
+}
+.serviceDetail--horse .horseFacility .serviceField__text {
+  margin: 0;
+  color: #3e3e3e;
+  font-size: 1.3rem;
+  line-height: 2.2;
+  letter-spacing: 0.05em;
+  text-align: justify;
+  text-justify: inter-character;
+}
+.serviceDetail--horse .horseFacility {
+  /* Tablet */
+}
+@media only screen and (min-width: 768px) {
+  .serviceDetail--horse .horseFacility {
+    padding-bottom: 80px;
+  }
+  .serviceDetail--horse .horseFacility__intro {
+    margin-bottom: 50px;
+    font-size: 1.6rem;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__row {
+    --bs-gutter-x: 3rem;
+    row-gap: 30px;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__body {
+    padding: 30px;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__title {
+    font-size: 2.6rem;
+  }
+}
+.serviceDetail--horse .horseFacility {
+  /* PC */
+}
+@media only screen and (min-width: 992px) {
+  .serviceDetail--horse .horseFacility {
+    padding-bottom: 100px;
+  }
+  .serviceDetail--horse .horseFacility__intro {
+    margin-bottom: 60px;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__row {
+    --bs-gutter-x: 4rem;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__body {
+    padding: 30px;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__title {
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    font-size: 2.2rem;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__text {
+    font-size: 1.3rem;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .serviceDetail--horse .horseFacility {
+    padding-bottom: 120px;
+  }
+  .serviceDetail--horse .horseFacility .serviceField__body {
+    padding: 30px;
+  }
+}
+.serviceDetail--horse {
+  /*===========================================
+  =          物品販売                         =
+  ===========================================*/
+}
+.serviceDetail--horse .serviceSales {
+  padding: 0 0 60px;
+}
+.serviceDetail--horse .serviceSales__inner {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.serviceDetail--horse .serviceSales__row {
+  --bs-gutter-x: 2rem;
+  row-gap: 25px;
+}
+.serviceDetail--horse .serviceSales__image {
+  width: 100%;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.serviceDetail--horse .serviceSales__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.serviceDetail--horse .serviceSales__text {
+  color: #3e3e3e;
+  font-size: 1.5rem;
+  line-height: 2.2;
+  letter-spacing: 0.05em;
+  text-align: justify;
+  text-justify: inter-character;
+  font-family: "tot-shizukamin-stdn", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.serviceDetail--horse .serviceSales__text p {
+  margin: 0 0 15px;
+}
+.serviceDetail--horse .serviceSales__text p:last-child {
+  margin-bottom: 0;
+}
+.serviceDetail--horse .serviceSales {
+  /* Tablet */
+}
+@media only screen and (min-width: 768px) {
+  .serviceDetail--horse .serviceSales {
+    padding-bottom: 80px;
+  }
+  .serviceDetail--horse .serviceSales__row {
+    --bs-gutter-x: 3rem;
+  }
+  .serviceDetail--horse .serviceSales__text {
+    font-size: 1.6rem;
+  }
+}
+.serviceDetail--horse .serviceSales {
+  /* PC */
+}
+@media only screen and (min-width: 992px) {
+  .serviceDetail--horse .serviceSales {
+    padding-bottom: 100px;
+  }
+  .serviceDetail--horse .serviceSales__row {
+    --bs-gutter-x: 5rem;
+  }
+  .serviceDetail--horse .serviceSales__text p {
+    margin-bottom: 20px;
+  }
+  .serviceDetail--horse .serviceSales__text p:last-child {
+    margin-bottom: 0;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .serviceDetail--horse .serviceSales {
+    padding-bottom: 120px;
+  }
+  .serviceDetail--horse .serviceSales__row {
+    --bs-gutter-x: 6rem;
+  }
+}/*# sourceMappingURL=custom.css.map */
