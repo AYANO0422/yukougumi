@@ -162,6 +162,71 @@ function my_custom_init() {
 
 add_action( 'init', 'my_custom_init' );
 
+// ========================================
+// BLOG カテゴリー
+// ========================================
+
+register_taxonomy(
+    'blog_cat',
+    array('blog'),
+    array(
+        'hierarchical'       => true,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'labels' => array(
+            'name'          => 'カテゴリー',
+            'singular_name' => 'カテゴリー',
+            'search_items'  => 'カテゴリーを検索',
+            'all_items'     => 'カテゴリー一覧',
+            'edit_item'     => 'カテゴリーを編集',
+            'update_item'   => 'カテゴリーを更新',
+            'add_new_item'  => 'カテゴリーを追加',
+            'new_item_name' => '新規カテゴリー'
+        ),
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'query_var'         => true,
+        'rewrite' => array(
+            'slug'       => 'blog_cat',
+            'with_front' => false
+        )
+    )
+);
+
+
+// ========================================
+// BLOG タグ
+// ========================================
+
+register_taxonomy(
+    'blog_tag',
+    array('blog'),
+    array(
+        'hierarchical'       => false,
+        'public'             => true,
+        'publicly_queryable' => true,
+        'labels' => array(
+            'name'          => 'タグ',
+            'singular_name' => 'タグ',
+            'search_items'  => 'タグを検索',
+            'all_items'     => 'タグ一覧',
+            'edit_item'     => 'タグを編集',
+            'update_item'   => 'タグを更新',
+            'add_new_item'  => 'タグを追加',
+            'new_item_name' => '新規タグ'
+        ),
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+        'query_var'         => true,
+        'rewrite' => array(
+            'slug'       => 'blog_tag',
+            'with_front' => false
+        )
+    )
+);
+
 
 //------------------------------------------------
 // ニュースカテゴリ

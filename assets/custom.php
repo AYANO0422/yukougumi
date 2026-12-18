@@ -156,12 +156,14 @@ function my_custom_query_vars($query) {
         $query->set('posts_per_page', 12);
     }
 
-    // ブログ
+    // BLOG
     if (
         $query->is_post_type_archive('blog') ||
-        $query->is_tax('blog_cat')
+        $query->is_tax(array('blog_cat', 'blog_tag'))
     ) {
         $query->set('posts_per_page', 12);
+        $query->set('orderby', 'date');
+        $query->set('order', 'DESC');
     }
 
 }
@@ -367,6 +369,27 @@ if (
             ? filemtime(get_stylesheet_directory() . $works_js)
             : $the_theme->get('Version'),
         true
+    );
+
+}
+    // BLOG
+    if (
+        is_post_type_archive('blog') ||
+        is_singular('blog') ||
+        is_tax(array('blog_cat', 'blog_tag'))
+    ) {
+
+    $blog_css_path = get_stylesheet_directory()
+        . '/assets/blog/css/custom.css';
+
+    wp_enqueue_style(
+        'blog-style',
+        get_stylesheet_directory_uri()
+            . '/assets/blog/css/custom.css',
+        array(),
+        file_exists($blog_css_path)
+            ? filemtime($blog_css_path)
+            : $the_theme->get('Version')
     );
 
 }

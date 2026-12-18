@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 
 <?php else : ?>
 
-	<a class="navbar-brand"
+	<a class="navbar-brand mb-0"
 		rel="home"
 		href="<?php echo esc_url( home_url( '/' ) ); ?>"
 		itemprop="url">
